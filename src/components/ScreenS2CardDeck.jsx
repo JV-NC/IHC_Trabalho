@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   HelpCircle,
   ChevronDown,
@@ -10,44 +10,101 @@ import {
   X,
 } from 'lucide-react';
 import { renderVisibleItemText } from '../engine/mechanisms.js';
-import { getActiveDoubtCardIds, getUnansweredCountInStep } from '../engine/molicMachine.js';
+import {
+  getActiveDoubtCardIds,
+  getEffectiveTotalSteps,
+  getUnansweredCountInStep,
+} from '../engine/molicMachine.js';
 
 const LIKERT_OPTIONS = [
-  { value: 1, label: 'Detesto', color: 'hover:border-rose-400', active: 'bg-rose-600 text-white border-rose-600' },
-  { value: 2, label: 'Não gosto', color: 'hover:border-orange-400', active: 'bg-orange-500 text-white border-orange-500' },
-  { value: 3, label: 'Neutro', color: 'hover:border-slate-400', active: 'bg-slate-600 text-white border-slate-600' },
-  { value: 4, label: 'Gosto', color: 'hover:border-sky-400', active: 'bg-sky-600 text-white border-sky-600' },
-  { value: 5, label: 'Adoro', color: 'hover:border-emerald-400', active: 'bg-emerald-600 text-white border-emerald-600' },
+  {
+    value: 1,
+    label: 'Não gosto nada',
+    color: 'hover:border-rose-400',
+    active: 'bg-rose-600 text-white border-rose-600',
+  },
+  {
+    value: 2,
+    label: 'Não gosto',
+    color: 'hover:border-orange-400',
+    active: 'bg-orange-500 text-white border-orange-500',
+  },
+  {
+    value: 3,
+    label: 'Neutro',
+    color: 'hover:border-slate-400',
+    active: 'bg-slate-600 text-white border-slate-600',
+  },
+  {
+    value: 4,
+    label: 'Gosto',
+    color: 'hover:border-sky-400',
+    active: 'bg-sky-600 text-white border-sky-600',
+  },
+  {
+    value: 5,
+    label: 'Gosto muito',
+    color: 'hover:border-emerald-400',
+    active: 'bg-emerald-600 text-white border-emerald-600',
+  },
 ];
 
 export default function ScreenS2CardDeck({ state, onDispatch }) {
   const stepNum = state.currentStep;
-  const totalSteps = state.taskSpec.totalSteps;
+  const totalSteps = getEffectiveTotalSteps(state);
   const cards = state.taskSpec.steps[stepNum] || [];
   const unansweredHere = getUnansweredCountInStep(state, stepNum);
   const activeDoubts = getActiveDoubtCardIds(state);
-  const progressPct = Math.round((stepNum / Math.max(1, totalSteps)) * 100);
+
+  // Count total questions & answered across active steps
+  let totalQuestionsCount = 0;
+  let totalAnsweredCount = 0;
+  let offsetBeforeThisStep = 0;
+
+  for (let s = 1; s <= totalSteps; s += 1) {
+    const stepList = state.taskSpec.steps[s] || [];
+    totalQuestionsCount += stepList.length;
+    if (s < stepNum) offsetBeforeThisStep += stepList.length;
+    for (const c of stepList) {
+      if (state.cardStates[c.id]?.likert !== null) {
+        totalAnsweredCount += 1;
+      }
+    }
+  }
+
+  const progressPct = Math.round(
+    (totalAnsweredCount / Math.max(1, totalQuestionsCount)) * 100
+  );
   const isBlocked = String(state.lastDesignerUtterance || '').startsWith(
     'd:BloquearAvancoIncompleto'
   );
+
+  useEffect(() => {
+    if (state.origin === 'human') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [stepNum, state.origin]);
 
   return (
     <div className="max-w-4xl mx-auto space-y-5">
       {/* Top Navigation & Progress Bar */}
       <div
         id="NAV_PROGRESS_BAR"
-        className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4"
+        className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-[88px] z-20"
       >
-        <div className="space-y-1 flex-1 min-w-[220px]">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+        <div className="space-y-1.5 flex-1 min-w-[230px]">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
             <span>
-              Cena MoLIC: <strong className="font-mono text-indigo-700">SCENE_S2_STEP[{stepNum}]</strong> — Etapa {stepNum} de {totalSteps}
+              Etapa <strong className="text-indigo-700">{stepNum}</strong> de {totalSteps} •{' '}
+              <span className="text-slate-500 font-normal">
+                {totalAnsweredCount}/{totalQuestionsCount} questões respondidas
+              </span>
             </span>
-            <span>{progressPct}%</span>
+            <span className="font-mono text-indigo-700 font-bold">{progressPct}%</span>
           </div>
-          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-indigo-600 rounded-full transition-all duration-300"
+              className="h-full bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -57,7 +114,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
           {activeDoubts.length > 0 && (
             <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
               <Flag className="w-3.5 h-3.5" />
-              {activeDoubts.length} dúvida(s) ativa(s)
+              {activeDoubts.length} dúvida(s)
             </span>
           )}
           <button
@@ -72,7 +129,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors"
           >
             <LayoutList className="w-4 h-4 text-indigo-600" />
-            Resumo das Etapas
+            Mapa de Etapas
           </button>
         </div>
       </div>
@@ -85,13 +142,13 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
         >
           <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="font-semibold">
-              Barreira de Avanço Ativada ({state.lastDesignerUtterance})
-            </div>
+            <div className="font-semibold">Atenção antes de prosseguir</div>
             <p className="text-xs text-rose-800">
               {unansweredHere > 0
-                ? `Responda todos os cartões desta etapa antes de avançar (faltam ${unansweredHere}).`
-                : `Você está no fim do bloco e possui dúvida(s) marcada(s) em: ${activeDoubts.join(', ')}. Abra o Resumo das Etapas para revisar e desmarcar a dúvida antes de submeter.`}
+                ? `Responda todas as atividades desta etapa antes de avançar (faltam ${unansweredHere}).`
+                : `Você chegou ao final e possui dúvida(s) pendente(s) em: ${activeDoubts.join(
+                    ', '
+                  )}. Abra o Mapa de Etapas para revisar e remover a marcação de dúvida antes de ver seu resultado.`}
             </p>
           </div>
         </div>
@@ -110,6 +167,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
           );
           const isLastTarget = state.lastTarget === cardDef.id;
           const hasHighJargon = cardDef.jargon_score >= 0.65;
+          const questionNumber = cardDef.globalIndex || offsetBeforeThisStep + idx + 1;
 
           return (
             <div
@@ -121,23 +179,28 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
                   ? 'ring-2 ring-indigo-500 border-indigo-400'
                   : cState.flag_doubt
                   ? 'border-amber-400 bg-amber-50/20'
+                  : cState.likert !== null
+                  ? 'border-emerald-200/80'
                   : 'border-slate-200'
               }`}
             >
               {/* Card Header */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 font-bold text-xs">
+                    Questão {questionNumber} de {totalQuestionsCount}
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-500 font-mono text-[11px]">
                     {cardDef.id}
                   </span>
                   {rendered.isTruncated && (
                     <span className="text-[11px] px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 font-medium">
-                      Texto Resumido (M1)
+                      Texto Resumido
                     </span>
                   )}
                   {rendered.jargonMasked && (
                     <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">
-                      Termo Técnico Mascarado (M3)
+                      Termo Técnico
                     </span>
                   )}
                 </div>
@@ -163,7 +226,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
                     }`}
                   >
                     <HelpCircle className="w-3.5 h-3.5" />
-                    {cState.tooltip_open ? 'Fechar Ajuda' : 'Explicar Termos'}
+                    {cState.tooltip_open ? 'Ocultar Exemplo' : 'Explicar Termos'}
                   </button>
 
                   <button
@@ -183,13 +246,13 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
                     }`}
                   >
                     <Flag className="w-3.5 h-3.5" />
-                    {cState.flag_doubt ? 'Com Dúvida' : 'Marcar Dúvida'}
+                    {cState.flag_doubt ? 'Com Dúvida' : 'Dúvida'}
                   </button>
                 </div>
               </div>
 
               {/* Card Activity Text */}
-              <p className="text-slate-800 text-sm leading-relaxed mb-3">
+              <p className="text-slate-800 text-[15px] font-medium leading-relaxed mb-3">
                 {rendered.visibleText}
               </p>
 
@@ -209,7 +272,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
                     className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-colors"
                   >
                     <ChevronDown className="w-3.5 h-3.5" />
-                    Ler mais (Expandir descrição completa)
+                    Ler descrição completa
                   </button>
                 </div>
               )}
@@ -219,7 +282,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
                 <div className="mb-4 p-3.5 rounded-xl bg-indigo-50/90 border border-indigo-200 text-indigo-950 text-xs flex items-start justify-between gap-3">
                   <div>
                     <span className="font-semibold text-indigo-700 block mb-0.5">
-                      Tradução Prática da Atividade:
+                      Contexto Prático no Mercado de Trabalho:
                     </span>
                     {cardDef.tooltip}
                   </div>
@@ -241,7 +304,7 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
               )}
 
               {/* 5-Point Likert Scale */}
-              <div className="grid grid-cols-5 gap-2 pt-2 border-t border-slate-100">
+              <div className="grid grid-cols-5 gap-2 pt-3 border-t border-slate-100">
                 {LIKERT_OPTIONS.map((opt) => {
                   const selected = cState.likert === opt.value;
                   const utteranceId =
@@ -258,14 +321,14 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
                           value: opt.value,
                         })
                       }
-                      className={`py-2 px-2 rounded-xl border text-center transition-all ${
+                      className={`py-2.5 px-2 rounded-xl border text-center transition-all ${
                         selected
-                          ? `${opt.active} shadow-sm font-semibold`
+                          ? `${opt.active} shadow-sm font-semibold scale-[1.01]`
                           : `bg-slate-50/70 text-slate-700 border-slate-200 ${opt.color}`
                       }`}
                     >
                       <div className="text-sm font-bold">{opt.value}</div>
-                      <div className="text-[11px] leading-tight hidden sm:block">
+                      <div className="text-[11px] leading-tight hidden sm:block mt-0.5">
                         {opt.label}
                       </div>
                     </button>
@@ -297,15 +360,15 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
               Etapa Anterior
             </button>
           ) : (
-            <span className="text-xs text-slate-400 pl-2">Início do bloco</span>
+            <span className="text-xs text-slate-400 pl-2">Etapa 1 de {totalSteps}</span>
           )}
         </div>
 
         <div className="flex items-center gap-3">
           <span className="text-xs text-slate-500 hidden sm:inline">
             {unansweredHere > 0
-              ? `${unansweredHere} cartão(ões) sem resposta nesta etapa`
-              : 'Etapa preenchida'}
+              ? `Faltam ${unansweredHere} resposta(s) nesta página`
+              : 'Página completa!'}
           </span>
           <button
             id="BTN_NEXT_STEP"
@@ -319,7 +382,11 @@ export default function ScreenS2CardDeck({ state, onDispatch }) {
             }
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all"
           >
-            {stepNum < totalSteps ? 'Próxima Etapa' : 'Concluir Bloco'}
+            {stepNum < totalSteps
+              ? `Ir para Etapa ${stepNum + 1}`
+              : state.taskSpec.nextSceneAfterSteps === 'SCENE_S4_HEX'
+              ? 'Ver Meu Padrão RIASEC e Radar'
+              : 'Concluir Bloco'}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

@@ -6,6 +6,7 @@
 import { renderVisibleItemText } from './mechanisms.js';
 import {
   computeHexScores,
+  getEffectiveTotalSteps,
   getStepSummaryList,
   getValidUtterances,
 } from './molicMachine.js';
@@ -91,6 +92,7 @@ export function buildObservation(state) {
         'Selecione uma modalidade (RAPIDA ou COMPLETA), marque ciência das regras e inicie a avaliação.',
     };
   } else if (state.scene === 'SCENE_S2_STEP') {
+    const effTotalSteps = getEffectiveTotalSteps(state);
     const stepCards = state.taskSpec.steps[state.currentStep] || [];
     const activeDoubtsCount = stepSummary.reduce(
       (acc, s) => acc + (s.badges.includes('DOUBT') ? 1 : 0),
@@ -98,9 +100,9 @@ export function buildObservation(state) {
     );
 
     observation.screen_content = {
-      progress_bar: `Etapa ${state.currentStep} de ${state.taskSpec.totalSteps}`,
+      progress_bar: `Etapa ${state.currentStep} de ${effTotalSteps}`,
       current_step: state.currentStep,
-      total_steps: state.taskSpec.totalSteps,
+      total_steps: effTotalSteps,
       global_alerts:
         activeDoubtsCount > 0
           ? `Há ${activeDoubtsCount} etapa(s) com dúvida marcada (consulte u:AbrirResumo para revisar antes de finalizar o bloco).`

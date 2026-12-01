@@ -16,15 +16,26 @@ import {
 } from './mechanisms.js';
 import { evaluateExternalSuccess, detectMacRupturesForTransition } from './verifierAndMac.js';
 
+export function getEffectiveTotalSteps(state) {
+  return state.activeTotalSteps || state.taskSpec.totalSteps || 1;
+}
+
 export function computeHexScores(state) {
   const base = state.taskSpec.baseScores || { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
   const scores = { ...base };
+  const cardCountByPole = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+  let answeredCardCount = 0;
+  const maxStep = getEffectiveTotalSteps(state);
 
-  for (const stepCards of Object.values(state.taskSpec.steps || {})) {
+  for (const [stepKey, stepCards] of Object.entries(state.taskSpec.steps || {})) {
+    if (Number(stepKey) > maxStep) continue;
     for (const cardDef of stepCards) {
       const cState = state.cardStates[cardDef.id];
       if (cState && typeof cState.likert === 'number') {
         scores[cardDef.polo_riasec] = (scores[cardDef.polo_riasec] || 0) + cState.likert;
+        cardCountByPole[cardDef.polo_riasec] =
+          (cardCountByPole[cardDef.polo_riasec] || 0) + 1;
+        answeredCardCount += 1;
       }
     }
   }
@@ -32,13 +43,18 @@ export function computeHexScores(state) {
   const values = Object.values(scores);
   const maxScore = values.length > 0 ? Math.max(...values) : 0;
   const topPoles = Object.keys(scores).filter((p) => scores[p] === maxScore && maxScore > 0);
-  const tieDetected = topPoles.length >= 2;
+  // In FULL_60 human mode, two co-dominant poles (e.g. I=45, A=45) are valid co-leaders and shouldn't trap the user unless in V2 tie task
+  const tieDetected =
+    state.taskId === 'FULL_60' ? false : topPoles.length >= 2;
 
   return {
     scores,
     maxScore,
     topPoles,
+    coLeaderTie: topPoles.length >= 2,
     tieDetected,
+    cardCountByPole,
+    answeredCardCount,
   };
 }
 
@@ -49,7 +65,9 @@ export function getUnansweredCountInStep(state, stepNumber) {
 
 export function getActiveDoubtCardIds(state) {
   const ids = [];
-  for (const stepCards of Object.values(state.taskSpec.steps || {})) {
+  const maxStep = getEffectiveTotalSteps(state);
+  for (const [stepKey, stepCards] of Object.entries(state.taskSpec.steps || {})) {
+    if (Number(stepKey) > maxStep) continue;
     for (const c of stepCards) {
       if (state.cardStates[c.id]?.flag_doubt) {
         ids.push(c.id);
@@ -61,8 +79,10 @@ export function getActiveDoubtCardIds(state) {
 
 export function getStepSummaryList(state) {
   const hex = computeHexScores(state);
+  const maxStep = getEffectiveTotalSteps(state);
   const stepNums = Object.keys(state.taskSpec.steps || {})
     .map(Number)
+    .filter((n) => n <= maxStep)
     .sort((a, b) => a - b);
 
   return stepNums.map((stepNum) => {
@@ -157,6 +177,7 @@ export function createInitialSessionState({
     theta,
     scene: taskSpec.initialScene,
     currentStep: taskSpec.initialStep || 1,
+    activeTotalSteps: taskSpec.totalSteps || 1,
     drawerOpen: false,
     E_t: taskSpec.E0,
     flags: { ...taskSpec.initialFlags },
@@ -204,8 +225,10 @@ export function getValidUtterances(state) {
   if (state.drawerOpen) {
     const list = [];
     if (state.mechanisms.M4) {
+      const maxStep = getEffectiveTotalSteps(state);
       const stepNums = Object.keys(state.taskSpec.steps || {})
         .map(Number)
+        .filter((n) => n <= maxStep)
         .sort((a, b) => a - b);
       for (const k of stepNums) {
         list.push({
@@ -332,15 +355,16 @@ export function getValidUtterances(state) {
       });
     }
 
+    const effTotalSteps = getEffectiveTotalSteps(state);
     utterances.push(
       {
         u_id: 'u:AvancarEtapa',
         target: 'BTN_NEXT_STEP',
         value: null,
         description:
-          state.currentStep < state.taskSpec.totalSteps
+          state.currentStep < effTotalSteps
             ? `Avançar para a Etapa ${state.currentStep + 1}`
-            : 'Concluir e submeter este bloco de cartões',
+            : 'Concluir questionário e ver Diagnóstico RIASEC',
       },
       {
         u_id: 'u:AbrirResumo',
@@ -454,12 +478,13 @@ export function getValidUtterances(state) {
       description: 'Abrir Gaveta Lateral de Resumo para revisar etapas e alertas de empate',
     });
 
-    if (state.taskSpec.totalSteps > 0) {
+    const effTotalSteps = getEffectiveTotalSteps(state);
+    if (effTotalSteps > 0) {
       utterances.push({
         u_id: 'u:RetrocederEtapa',
         target: 'BTN_PREV_STEP',
         value: null,
-        description: `Voltar sequencialmente para a Etapa ${state.taskSpec.totalSteps}`,
+        description: `Voltar sequencialmente para a Etapa ${effTotalSteps}`,
       });
     }
 
@@ -586,6 +611,9 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
     case 'u:SelecionarModo': {
       const val = u.value === 'RAPIDA' ? 'RAPIDA' : 'COMPLETA';
       state.flags.selected_mode = val;
+      if (state.taskId === 'FULL_60') {
+        state.activeTotalSteps = val === 'RAPIDA' ? 3 : 10;
+      }
       designerResponse = `d:ModoSelecionado(${val})`;
       break;
     }
@@ -667,8 +695,9 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
 
     case 'u:AvancarEtapa': {
       isNavAction = true;
+      const effTotalSteps = getEffectiveTotalSteps(state);
       const unansweredHere = getUnansweredCountInStep(state, state.currentStep);
-      const isLastStep = state.currentStep >= state.taskSpec.totalSteps;
+      const isLastStep = state.currentStep >= effTotalSteps;
       const activeDoubts = getActiveDoubtCardIds(state);
 
       if (unansweredHere > 0) {
@@ -705,12 +734,13 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
 
     case 'u:RetrocederEtapa': {
       isNavAction = true;
-      if (state.scene === 'SCENE_S4_HEX' && state.taskSpec.totalSteps > 0) {
+      const effTotalSteps = getEffectiveTotalSteps(state);
+      if (state.scene === 'SCENE_S4_HEX' && effTotalSteps > 0) {
         if (state.consecutiveBackSteps === 0) {
-          state.stepBeforeBackChain = state.taskSpec.totalSteps + 1;
+          state.stepBeforeBackChain = effTotalSteps + 1;
         }
         state.scene = 'SCENE_S2_STEP';
-        state.currentStep = state.taskSpec.totalSteps;
+        state.currentStep = effTotalSteps;
         state.consecutiveBackSteps += 1;
         designerResponse = `d:RetornarEtapa(${state.currentStep})`;
       } else if (state.scene === 'SCENE_S2_STEP' && state.currentStep > 1) {

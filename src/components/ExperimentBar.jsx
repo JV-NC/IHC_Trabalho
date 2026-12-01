@@ -11,6 +11,9 @@ import {
   Download,
   Eye,
   EyeOff,
+  Gauge,
+  PanelRightClose,
+  PanelRightOpen,
 } from 'lucide-react';
 import { TASKS_DATA } from '../data/tasksData.js';
 import { EXPERIMENTAL_CONDITIONS } from '../data/personaConfig.js';
@@ -26,6 +29,10 @@ export default function ExperimentBar({
   onChangeSeed,
   apiKey,
   onChangeApiKey,
+  autoRunDelayMs,
+  onChangeAutoRunDelay,
+  showLiveMonitor,
+  onToggleLiveMonitor,
   isAutoRunning,
   isStepBusy,
   isTerminated,
@@ -39,17 +46,17 @@ export default function ExperimentBar({
   const [showKey, setShowKey] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 bg-slate-900 text-slate-100 border-b border-slate-800 shadow-md">
+    <header className="sticky top-0 z-30 bg-slate-900 text-slate-100 border-b border-slate-800 shadow-md print:hidden">
       <div className="max-w-[1440px] mx-auto px-4 py-2.5 space-y-2">
         {/* Row 1: Brand + Mode Toggle + Audit & Export */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-indigo-600 text-[11px] font-mono font-bold tracking-wider">
-                IHC • CEFET-MG
+                RIASEC • IHC
               </span>
               <span className="font-bold text-sm tracking-tight text-white">
-                Sistema Vocacional RIASEC + UXAgent
+                Plataforma Vocacional RIASEC + UXAgent
               </span>
             </div>
 
@@ -65,7 +72,7 @@ export default function ExperimentBar({
                 }`}
               >
                 <User className="w-3.5 h-3.5" />
-                Modo Humano
+                Modo Usuário (Humano)
               </button>
               <button
                 type="button"
@@ -82,35 +89,51 @@ export default function ExperimentBar({
             </div>
           </div>
 
-          {/* Right Controls: API Key + Audit Modal + Export JSONL */}
+          {/* Right Controls: Monitor Toggle + API Key + Audit Modal + Export JSONL */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1 gap-1.5">
-              <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-              <input
-                type={showKey ? 'text' : 'password'}
-                value={apiKey}
-                onChange={(e) => onChangeApiKey(e.target.value)}
-                placeholder="Gemini API Key (vazio = MockAgent)"
-                className="bg-transparent text-xs text-slate-100 placeholder-slate-400 focus:outline-none w-48"
-              />
-              <button
-                type="button"
-                onClick={() => setShowKey((v) => !v)}
-                className="text-slate-400 hover:text-slate-200"
-                title={showKey ? 'Ocultar chave' : 'Mostrar chave'}
-              >
-                {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              </button>
-              <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                  apiKey.trim()
-                    ? 'bg-emerald-900/70 text-emerald-300 border border-emerald-700'
-                    : 'bg-amber-900/60 text-amber-300 border border-amber-700'
-                }`}
-              >
-                {apiKey.trim() ? 'GEMINI-2.5' : 'MOCK-OFFLINE'}
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={onToggleLiveMonitor}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-300 transition-colors"
+              title="Exibir ou ocultar o painel lateral de telemetria IHC"
+            >
+              {showLiveMonitor ? (
+                <PanelRightClose className="w-3.5 h-3.5 text-indigo-400" />
+              ) : (
+                <PanelRightOpen className="w-3.5 h-3.5 text-indigo-400" />
+              )}
+              {showLiveMonitor ? 'Ocultar Telemetria' : 'Ver Telemetria IHC'}
+            </button>
+
+            {origin === 'synthetic' && (
+              <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1 gap-1.5">
+                <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <input
+                  type={showKey ? 'text' : 'password'}
+                  value={apiKey}
+                  onChange={(e) => onChangeApiKey(e.target.value)}
+                  placeholder="Gemini API Key (vazio = Mock)"
+                  className="bg-transparent text-xs text-slate-100 placeholder-slate-400 focus:outline-none w-44"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowKey((v) => !v)}
+                  className="text-slate-400 hover:text-slate-200"
+                  title={showKey ? 'Ocultar chave' : 'Mostrar chave'}
+                >
+                  {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                </button>
+                <span
+                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                    apiKey.trim()
+                      ? 'bg-emerald-900/70 text-emerald-300 border border-emerald-700'
+                      : 'bg-amber-900/60 text-amber-300 border border-amber-700'
+                  }`}
+                >
+                  {apiKey.trim() ? 'GEMINI-2.5' : 'MOCK'}
+                </span>
+              </div>
+            )}
 
             <button
               type="button"
@@ -118,7 +141,7 @@ export default function ExperimentBar({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-indigo-300 transition-colors"
             >
               <BarChart3 className="w-3.5 h-3.5" />
-              Auditoria & Métricas ({totalLoggedEvents})
+              Auditoria ({totalLoggedEvents})
             </button>
 
             <button
@@ -127,17 +150,17 @@ export default function ExperimentBar({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Baixar .jsonl
+              .jsonl
             </button>
           </div>
         </div>
 
-        {/* Row 2: Task + Experimental Condition + Seed + Step/Auto/Reset */}
+        {/* Row 2: Evaluation Battery / Task + Experimental Condition + Step/Auto/Reset */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/90">
           <div className="flex flex-wrap items-center gap-2">
             {/* Task Selector */}
             <label className="flex items-center gap-1.5 text-xs text-slate-300">
-              <span className="font-semibold text-slate-400">Tarefa:</span>
+              <span className="font-semibold text-slate-400">Avaliação / Cenário:</span>
               <select
                 value={taskId}
                 onChange={(e) => onChangeTask(e.target.value)}
@@ -151,35 +174,49 @@ export default function ExperimentBar({
               </select>
             </label>
 
-            {/* Condition Selector */}
-            <label className="flex items-center gap-1.5 text-xs text-slate-300">
-              <span className="font-semibold text-slate-400">Condição:</span>
-              <select
-                value={conditionId}
-                onChange={(e) => onChangeCondition(e.target.value)}
-                disabled={origin === 'human'}
-                className={`bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-medium focus:outline-none focus:border-indigo-500 ${
-                  origin === 'human' ? 'opacity-50 cursor-not-allowed' : ''
-                }`}
-              >
-                {Object.values(EXPERIMENTAL_CONDITIONS).map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {origin === 'synthetic' && (
+              <>
+                {/* Condition Selector */}
+                <label className="flex items-center gap-1.5 text-xs text-slate-300">
+                  <span className="font-semibold text-slate-400">Condição:</span>
+                  <select
+                    value={conditionId}
+                    onChange={(e) => onChangeCondition(e.target.value)}
+                    className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-medium focus:outline-none focus:border-indigo-500"
+                  >
+                    {Object.values(EXPERIMENTAL_CONDITIONS).map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-            {/* Seed Input */}
-            <label className="flex items-center gap-1.5 text-xs text-slate-300">
-              <span className="font-semibold text-slate-400">Seed:</span>
-              <input
-                type="number"
-                value={seed}
-                onChange={(e) => onChangeSeed(Number(e.target.value) || 1001)}
-                className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white focus:outline-none focus:border-indigo-500"
-              />
-            </label>
+                {/* Seed Input */}
+                <label className="flex items-center gap-1.5 text-xs text-slate-300">
+                  <span className="font-semibold text-slate-400">Seed:</span>
+                  <input
+                    type="number"
+                    value={seed}
+                    onChange={(e) => onChangeSeed(Number(e.target.value) || 1001)}
+                    className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-white focus:outline-none focus:border-indigo-500"
+                  />
+                </label>
+
+                {/* Speed Selector */}
+                <label className="flex items-center gap-1 text-xs text-slate-300">
+                  <Gauge className="w-3.5 h-3.5 text-slate-400" />
+                  <select
+                    value={autoRunDelayMs}
+                    onChange={(e) => onChangeAutoRunDelay(Number(e.target.value))}
+                    className="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white font-mono focus:outline-none"
+                  >
+                    <option value={800}>800ms (Demo)</option>
+                    <option value={140}>140ms (Turbo 60q)</option>
+                  </select>
+                </label>
+              </>
+            )}
           </div>
 
           {/* Execution Buttons */}
@@ -197,7 +234,7 @@ export default function ExperimentBar({
                   }`}
                 >
                   <StepForward className="w-3.5 h-3.5" />
-                  {isStepBusy ? 'Pensando...' : 'Próximo Passo (Step)'}
+                  {isStepBusy ? 'Pensando...' : 'Step'}
                 </button>
 
                 <button
@@ -215,12 +252,12 @@ export default function ExperimentBar({
                   {isAutoRunning ? (
                     <>
                       <Pause className="w-3.5 h-3.5" />
-                      Pausar Auto-Run
+                      Pausar
                     </>
                   ) : (
                     <>
                       <Play className="w-3.5 h-3.5" />
-                      Auto-Run (~800ms)
+                      Auto-Run
                     </>
                   )}
                 </button>
@@ -233,7 +270,7 @@ export default function ExperimentBar({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              Resetar Tarefa
+              Reiniciar
             </button>
           </div>
         </div>

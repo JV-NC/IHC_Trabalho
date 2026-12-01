@@ -29,6 +29,34 @@ function isCoherentWithIAProfile(itemDef, selectedValue, utteranceId) {
 export function evaluateExternalSuccess(state) {
   const { taskId, flags, cardStates, dilemmaSlots, taskSpec } = state;
 
+  if (taskId === 'FULL_60') {
+    const finished = Boolean(flags.assessment_finished);
+    const hex = computeHexScores(state);
+    const sortedPoles = Object.entries(hex.scores)
+      .sort((a, b) => b[1] - a[1])
+      .map(([p]) => p);
+    const holland3 = sortedPoles.slice(0, 3).join('');
+    const topTwoSet = new Set(sortedPoles.slice(0, 2));
+    const iaDominant = topTwoSet.has('I') && topTwoSet.has('A');
+
+    // In Human Mode, completing the assessment and generating a valid Holland code is 100% success.
+    // In Synthetic Mode (Lucas Andrade I-A), success also checks that I and A emerged as top-2 poles.
+    const success =
+      state.origin === 'human'
+        ? finished && hex.answeredCardCount >= 18
+        : finished && iaDominant && hex.scores.I >= hex.scores.C + 10;
+
+    return {
+      success,
+      details: {
+        assessment_finished: finished,
+        answered_questions: hex.answeredCardCount,
+        holland_code: holland3,
+         ...(state.origin === 'synthetic' ? { ia_top2_match: iaDominant } : {}),
+      },
+    };
+  }
+
   if (taskId === 'C1') {
     const c1 = cardStates['STEP1_CARD1']?.likert;
     const c2 = cardStates['STEP1_CARD2']?.likert;

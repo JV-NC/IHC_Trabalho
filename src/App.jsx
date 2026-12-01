@@ -37,10 +37,12 @@ import {
 const API_KEY_STORAGE = 'ihc_uxagent_gemini_api_key';
 
 export default function App() {
-  const [origin, setOrigin] = useState('synthetic');
-  const [taskId, setTaskId] = useState('C1');
+  const [origin, setOrigin] = useState('human');
+  const [taskId, setTaskId] = useState('FULL_60');
   const [conditionId, setConditionId] = useState('PERSONA_SP');
   const [seed, setSeed] = useState(1001);
+  const [autoRunDelayMs, setAutoRunDelayMs] = useState(800);
+  const [showLiveMonitor, setShowLiveMonitor] = useState(false);
   const [apiKey, setApiKey] = useState(() => {
     try {
       return window.sessionStorage.getItem(API_KEY_STORAGE) || '';
@@ -52,9 +54,9 @@ export default function App() {
   const initialBundle = useRef(null);
   if (!initialBundle.current) {
     initialBundle.current = createInitialSessionState({
-      taskId: 'C1',
+      taskId: 'FULL_60',
       conditionId: 'PERSONA_SP',
-      origin: 'synthetic',
+      origin: 'human',
       seed: 1001,
     });
   }
@@ -99,6 +101,9 @@ export default function App() {
 
   const handleChangeOrigin = (nextOrigin) => {
     setOrigin(nextOrigin);
+    if (nextOrigin === 'synthetic') {
+      setShowLiveMonitor(true);
+    }
     resetWithConfig({ taskId, conditionId, origin: nextOrigin, seed });
   };
 
@@ -191,10 +196,10 @@ export default function App() {
       if (!isStepBusy && !stateRef.current.terminated) {
         executeSingleAgentStep();
       }
-    }, 800);
+    }, autoRunDelayMs);
 
     return () => clearTimeout(timer);
-  }, [isAutoRunning, isStepBusy, sessionState, executeSingleAgentStep]);
+  }, [isAutoRunning, isStepBusy, sessionState, executeSingleAgentStep, autoRunDelayMs]);
 
   const activeCDom = getActiveCDom(sessionState);
   const currentPSlip = computePSlip(
@@ -219,6 +224,10 @@ export default function App() {
         onChangeSeed={handleChangeSeed}
         apiKey={apiKey}
         onChangeApiKey={handleSaveApiKey}
+        autoRunDelayMs={autoRunDelayMs}
+        onChangeAutoRunDelay={setAutoRunDelayMs}
+        showLiveMonitor={showLiveMonitor}
+        onToggleLiveMonitor={() => setShowLiveMonitor((v) => !v)}
         isAutoRunning={isAutoRunning}
         isStepBusy={isStepBusy}
         isTerminated={sessionState.terminated}
@@ -237,10 +246,14 @@ export default function App() {
         totalLoggedEvents={storedEvents.length}
       />
 
-      {/* Main Split Layout: Interactive Vocational App + Live IHC Monitor */}
-      <div className="max-w-[1440px] w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      {/* Main Split Layout: Interactive Vocational App + Optional Live IHC Monitor */}
+      <div
+        className={`max-w-[1440px] w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 ${
+          showLiveMonitor ? 'xl:grid-cols-12' : 'xl:grid-cols-1 max-w-5xl'
+        } gap-6 items-start`}
+      >
         {/* Left/Center: Active Vocational Screen S1..S4 */}
-        <main className="xl:col-span-8 space-y-5">
+        <main className={showLiveMonitor ? 'xl:col-span-8 space-y-5' : 'space-y-5'}>
           {/* Task Context Banner */}
           <div className="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -335,7 +348,8 @@ export default function App() {
         </main>
 
         {/* Right Column: Live IHC & UXAgent Telemetry Monitor */}
-        <aside className="xl:col-span-4 space-y-4">
+        {showLiveMonitor && (
+          <aside className="xl:col-span-4 space-y-4 print:hidden">
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -502,7 +516,8 @@ export default function App() {
               )}
             </div>
           </div>
-        </aside>
+          </aside>
+        )}
       </div>
 
       {/* Ubiquitous Summary Drawer (M4) */}

@@ -3,12 +3,44 @@
  * Single Source of Truth from Section 6 of plano_de_desenvolvimento_e_arquitetura_uxagent.md
  */
 
+import { buildFull60StepsMap } from './riasec60Questions.js';
+
 export function countWords(text) {
   if (!text) return 0;
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
 export const TASKS_DATA = {
+  FULL_60: {
+    id: 'FULL_60',
+    title: 'Avaliação Vocacional Completa — 60 Perguntas RIASEC + Diagnóstico Radar',
+    shortTitle: '★ Teste Completo (60 Perguntas)',
+    description:
+      'Bateria completa com 60 atividades ocupacionais (10 por dimensão RIASEC em 10 etapas), gerando Código Holland de 3 letras, gráfico de radar e relatório vocacional detalhado.',
+    initialScene: 'SCENE_S1_ONBOARD',
+    initialStep: 1,
+    totalSteps: 10,
+    E0: 1.0,
+    klm: {
+      A_esp: 74,
+      A_sup: 86,
+      A_nav: 11,
+      N_op: 60,
+      A_max: 240,
+      T_klm_esp_ms: 185000,
+    },
+    initialFlags: {
+      selected_mode: 'COMPLETA',
+      rules_checked: false,
+      assessment_started: false,
+      assessment_finished: false,
+    },
+    steps: buildFull60StepsMap(10),
+    candidates: [],
+    baseScores: { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 },
+    nextSceneAfterSteps: 'SCENE_S4_HEX',
+  },
+
   C1: {
     id: 'C1',
     title: 'C1 — Calibração 1 (Onboarding + 4 Cartões com Jargão)',
