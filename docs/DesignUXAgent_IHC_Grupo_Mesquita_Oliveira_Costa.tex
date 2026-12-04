@@ -22,7 +22,7 @@
 
 \begin{document}
 
-\title{Design Centrado na Comunicação, Modelagem de Tarefas e Acoplamento Verificável de Interface Vocacional RIASEC para o Agente Sintético \textit{UXAgent}}
+\title{Design Centrado na Comunicação, Modelagem\\de Tarefas e Acoplamento Verificável de\\Interface Vocacional RIASEC para o \textit{UX-Agent}}
 
 \author{
 \IEEEauthorblockN{Arthur Santana Mesquita}
@@ -80,9 +80,9 @@ Três reformulações emergiram ao projetar~\cite[p.~109]{barbosa2010}: (i) na F
 \textbf{Eixo (Fase~II)} & \textbf{Formulação Congelada da Fase~II~\cite{fase2}} & \textbf{Concretização e Refinamento no Design (Fase~III)} \\
 \midrule
 \textbf{T -- Tecnologia} & Protótipo web 2D gamificado com reserva cognitiva ($E_t$) e 4 mecanismos externos ao prompt ($M_1..M_4$) amostrados a cada execução. & Concretizado em aplicação web \textit{client-side} (React/Vite/Tailwind~\cite{repoihc}) nas cenas $S_1..S_4$, gaveta \texttt{SummaryDrawer} e ajuda em 3 camadas ($L_1..L_3$). \\
-\textbf{U -- Usuário} & Persona $S_P$ ($I=5, A=5$, 18--24 anos), Comparador $S_C$ (25--35 anos, $M_1..M_3=\text{off}$) e Antiusuário explicitamente delimitados. & Elenco, vetor RIASEC e Antiusuário mantidos intocados; vedado qualquer autorrelato subjetivo do LLM como medida de satisfação~\cite{aula17}. \\
-\textbf{C -- Contexto} & Uso doméstico/acadêmico em desktop/notebook ($1920\times 1080$), distinguindo percepção humana de objeto JSON filtrado ($o_t$). & Sessão auditável sem interferência ambiental externa; abstração motora compensada analiticamente por KLM e hesitação $\tau_{\text{hes}}$ no pós-processamento~\cite{persona_cfg}. \\
-\textbf{I -- Interação} & HTA congelada de $C_1, C_2, V_1, V_2$; erros classificados segundo Reason~\cite{reason1990} e rupturas MAC~\cite{prates2000}. & Refinada em árvores CTT, CMN-GOMS, KLM e máquina conversacional MoLIC (\texttt{u:}/\texttt{d:}) acoplada ao registro de 29 campos \texttt{.jsonl}~\cite{molic_code}. \\
+\textbf{U -- Usuário} & Persona $S_P$ ($I=5, A=5$, 18--24 anos), Comparador $S_C$ (25--35 anos, $M_1..M_3=\text{off}$) e Antiusuário explicitamente delimitados. & Elenco, vetor RIASEC e Antiusuário mantidos intocados; vedado qualquer autorrelato subjetivo do LLM como medida de satisfação~\cite[p.~30]{aula17}. \\
+\textbf{C -- Contexto} & Uso doméstico/acadêmico em desktop/notebook ($1920\times 1080$), distinguindo percepção humana de objeto JSON filtrado ($o_t$). & Sessão auditável sem interferência ambiental externa; abstração motora compensada analiticamente por KLM e hesitação $\tau_{\text{hes}}$ em \texttt{personaConfig.js}~\cite{repoihc}. \\
+\textbf{I -- Interação} & HTA congelada de $C_1, C_2, V_1, V_2$; erros classificados segundo Reason~\cite[pp.~53--68]{reason1990} e rupturas MAC~\cite[pp.~31--38]{prates2000}. & Refinada em árvores CTT, CMN-GOMS, KLM e máquina conversacional MoLIC (\texttt{u:}/\texttt{d:}) acoplada ao registro de 29 campos \texttt{.jsonl} em \texttt{molicMachine.js}~\cite{repoihc}. \\
 \textbf{G -- Lacuna} & Lacuna na literatura sobre proxies parametrizados externos em testes RIASEC gamificados ($\theta_{\text{sat}}, \beta, \gamma_{\text{sup}}$ em $V_1, V_2$). & Preservada como conjunto de hipóteses operacionais (H); $V_1$ e $V_2$ e seus denominadores ($A_{\text{sup}}=12$, $N_{\text{op}}$) permanecem congelados. \\
 \bottomrule
 \end{tabularx}
@@ -96,10 +96,10 @@ A Tabela~\ref{tab:usab} converte as metas prioritárias na Especificação de Us
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Especificação de Usabilidade Derivada da Fase~II~\cite{fase2,aula17}.}
+\caption{Especificação de Usabilidade Derivada da Fase~II~\cite{fase2},~\cite[pp.~18, 34]{aula17}.}
 \label{tab:usab}
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabularx}{\columnwidth}{@{}L{1.15cm}YC{0.78cm}C{0.62cm}C{0.82cm}C{1.15cm}C{0.42cm}@{}}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabularx}{\columnwidth}{@{}L{1.12cm}YC{0.74cm}C{0.58cm}C{1.05cm}C{1.02cm}C{0.38cm}@{}}
 \toprule
 \textbf{Meta} & \textbf{Medida ($M_{\text{ext}}$)} & \textbf{Unid.} & \textbf{Pior} & \textbf{Alvo} & \textbf{Teto KLM} & \textbf{St.} \\
 \midrule
@@ -119,7 +119,7 @@ O design opera sob restrições explícitas do protocolo~\cite{enunciado,fase2} 
 \begin{itemize}
 \item \textbf{Fixado pelo comparador (E):} escala Likert bipolar de 5 pontos por interesse; cobertura dos seis polos de Holland; ausência de correção semântica intrusiva (permitindo ocorrência real de enganos em $R_e$); e obrigatoriedade de preencher todos os itens antes da apuração.
 \item \textbf{Livre neste design (P/H):} partição em blocos de cartões ($S_2$), ajuda em camadas ($L_2/L_3$), \texttt{SummaryDrawer} ($M_4$), matriz de dilema ($S_3$) e radar interativo ($S_4$).
-\item \textbf{Limitação declarada (H):} o formulário tabular do OSPP registra apenas respostas finais e tempos por item, sem telemetria de glossário ou gaveta lateral; a comparação empírica direta restringe-se a consistência/omissão e taxa estimada de uso lexical~\cite{conrad2006}, enquanto $A_{\text{nav}}$ e camadas $L_2/L_3$ apoiam-se em KLM e futuros pilotos humanos dedicados. Registra-se ainda que o parâmetro de hesitação $\tau_{\text{hes}} \sim \text{Tri}(0{,}40; 0{,}85; 1{,}60)\text{ s}$ foi especificado nesta fase de Design/Instrumentação~\cite{persona_cfg}, e não na Fase~II.
+\item \textbf{Limitação declarada (H):} o formulário tabular do OSPP registra apenas respostas finais e tempos por item, sem telemetria de glossário ou gaveta lateral; a comparação empírica direta restringe-se a consistência/omissão e taxa estimada de uso lexical~\cite[pp.~45--62]{conrad2006}, enquanto $A_{\text{nav}}$ e camadas $L_2/L_3$ apoiam-se em KLM e futuros pilotos humanos dedicados. Registra-se ainda que o parâmetro de hesitação $\tau_{\text{hes}} \sim \text{Tri}(0{,}40; 0{,}85; 1{,}60)\text{ s}$ foi especificado nesta fase de Design/Instrumentação (\texttt{personaConfig.js}~\cite{repoihc}), e não na Fase~II.
 \end{itemize}
 
 \section{Metamensagem, Espaço de Design e Modelo Conceitual}
@@ -132,24 +132,24 @@ Pela Engenharia Semiótica, a interface é o preposto computacional que entrega 
 \end{quote}
 
 \subsection{Espaço de Design com Dois Receptores (Jakobson)}
-A Tabela~\ref{tab:jakobson} aplica os seis fatores da comunicação de Jakobson~\cite{barbosa2010} confrontando os canais humano e sintético sob a Regra~2.
+A Tabela~\ref{tab:jakobson} aplica os seis fatores da comunicação de Jakobson adotados pela Engenharia Semiótica~\cite[pp.~172--176]{barbosa2010}, respondendo às perguntas de projeto do designer e confrontando os canais humano e sintético sob a Regra~2.
 
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Espaço de Design com Dois Receptores no Modelo Comunicativo da Engenharia Semiótica~\cite{barbosa2010}.}
+\caption{Espaço de Design com Dois Receptores no Modelo Comunicativo da Engenharia Semiótica~\cite[pp.~172--176]{barbosa2010}.}
 \label{tab:jakobson}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{@{}L{1.45cm}L{4.15cm}L{4.8cm}Y@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{1.2cm}L{3.05cm}L{3.85cm}L{4.25cm}Y@{}}
 \toprule
-\textbf{Fator} & \textbf{Para a Persona (Humano)} & \textbf{Para o Agente (\textit{UX-Agent})} & \textbf{Diferença Declarada e Status} \\
+\textbf{Elemento} & \textbf{Pergunta do Designer} & \textbf{Para a Persona (Humano)} & \textbf{Para o Agente (\textit{UX-Agent})} & \textbf{Diferença Declarada e Status} \\
 \midrule
-\textbf{Emissor} & Equipe de design comunicando apoio reflexivo, com regras de completude, remoção de dúvidas e desempate. & Mesmo preposto expresso pelas falas \texttt{d:} e pelas ações habilitadas em \texttt{available\_utterances}. & Equivalente em regras dialógicas; matizes estéticos (cores calmas) não entram no JSON \textbf{(H)}. \\
-\textbf{Receptor} & Jovem adulto I-A interessado em pesquisa/criação, vulnerável a sobrecarga textual e jargão. & Identidade fixa no prompt (perfil I-A), sem acesso a $E_t$, $\theta_r$, HTA ou gabarito dos itens. & Fadiga humana é fisiológica; no agente decorre dos filtros externos $M_1..M_3$ \textbf{(H)}. \\
-\textbf{Contexto} & Etapa atual, notas dadas, dúvidas, slots preenchidos (1..3) e escores do radar em $S_4$. & Objeto sanitizado $o_t$ espelhando apenas o estado visível da cena (\texttt{assertInformationBoundary}). & Equivalência estrita de conteúdo semântico sem ruído externo \textbf{(E)}. \\
-\textbf{Código} & Português cotidiano + signos web (escala 1..5, selos, polígono SVG hexagonal). & Português idêntico + gramática restrita \texttt{u:VerboObjeto} e respostas \texttt{d:Resposta}. & Geometria SVG e estado visual esmaecido traduzidos em valores e ausência de fala \textbf{(P)}. \\
-\textbf{Canal} & Interface gráfica no navegador (DOM React/Tailwind) acionada por mouse/teclado. & Requisição JSON síncrona recebendo $o_t$ e retornando um único objeto de fala \texttt{u:} validado. & Abstração sensório-motora compensada analiticamente por KLM + $\tau_{\text{hes}}$ no log \textbf{(H)}. \\
-\textbf{Mensagem} & ``Avalie em blocos curtos, consulte termos e textos, revise pendências e valide seu perfil.'' & Mesmos textos visíveis, barreiras \texttt{CE}/\texttt{PA} e ajuda sob demanda; nunca recebe a solução. & Paridade funcional verificada por inspeção semiótica e guarda de vazamento \textbf{(E)}. \\
+\textbf{Emissor} & Que limitações e intenções do designer devem ser comunicadas? & Equipe de design comunicando apoio reflexivo, com regras de completude, remoção de dúvidas e desempate. & Mesmo preposto expresso pelas falas \texttt{d:} e pelas ações habilitadas em \texttt{available\_utterances}. & Equivalente em regras dialógicas; matizes estéticos (cores calmas) não entram no JSON \textbf{(H)}. \\
+\textbf{Receptor} & Que aspectos do usuário, como interpretado pelo designer, devem ser comunicados? & Jovem adulto I-A interessado em pesquisa/criação, vulnerável a sobrecarga textual e jargão. & Identidade fixa no prompt (perfil I-A), sem acesso a $E_t$, $\theta_r$, HTA ou gabarito dos itens. & Fadiga humana é fisiológica; no agente decorre dos filtros externos $M_1..M_3$ \textbf{(H)}. \\
+\textbf{Contexto} & Que elementos do contexto o sistema processa, e como? & Etapa atual, notas dadas, dúvidas, slots preenchidos (1..3) e escores do radar em $S_4$. & Objeto sanitizado $o_t$ espelhando apenas o estado visível da cena (\texttt{assertInformationBoundary}). & Equivalência estrita de conteúdo semântico sem ruído externo \textbf{(E)}. \\
+\textbf{Código} & Qual é a linguagem de interface? & Português cotidiano + signos web (escala 1..5, selos, polígono SVG hexagonal). & Português idêntico + gramática restrita \texttt{u:VerboObjeto} e respostas \texttt{d:Resposta}. & Geometria SVG e estado visual esmaecido traduzidos em valores e ausência de fala \textbf{(P)}. \\
+\textbf{Canal} & Por quais canais a metacomunicação chega? & Interface gráfica no navegador (DOM React/Tailwind) acionada por mouse/teclado. & Requisição JSON síncrona recebendo $o_t$ e retornando um único objeto de fala \texttt{u:} validado. & Abstração sensório-motora compensada analiticamente por KLM + $\tau_{\text{hes}}$ no log \textbf{(H)}. \\
+\textbf{Mensagem} & O que se quer contar, e com que efeito? & ``Avalie em blocos curtos, consulte termos e textos, revise pendências e valide seu perfil.'' & Mesmos textos visíveis, barreiras \texttt{CE}/\texttt{PA} e ajuda sob demanda; nunca recebe a solução. & Paridade funcional verificada por inspeção semiótica e guarda de vazamento \textbf{(E)}. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -165,7 +165,7 @@ O sistema apresenta-se como uma \textit{oficina estruturada de autoconhecimento 
 
 \section{Mapa de Objetivos e Cenários de Interação}
 \subsection{Mapa de Objetivos da Persona}
-A Figura~\ref{fig:objetivos} estrutura o mapa de objetivos do papel \textit{Respondente Vocacional}~\cite{barbosa2010}, distinguindo quatro objetivos finais ($OF_1..OF_4$) e dois instrumentais ($OI\text{-}D_1, OI\text{-}I_1$) expressos sem antecipar \textit{widgets}.
+A Figura~\ref{fig:objetivos} estrutura o mapa de objetivos do papel \textit{Respondente Vocacional}~\cite[pp.~176--180]{barbosa2010}, distinguindo quatro objetivos finais ($OF_1..OF_4$) e dois instrumentais ($OI\text{-}D_1, OI\text{-}I_1$) expressos sem antecipar \textit{widgets}.
 
 \begin{figure}[t]
 \centering
@@ -193,18 +193,18 @@ A Figura~\ref{fig:objetivos} estrutura o mapa de objetivos do papel \textit{Resp
 \draw[dashed,-{Latex[length=1.8mm]}] (of4.south) -- (oii1.north);
 \end{tikzpicture}%
 }
-\caption{Mapa de objetivos da persona primária articulando objetivos finais ($OF_1..OF_4$) e instrumentais ($OI\text{-}D_1, OI\text{-}I_1$)~\cite{barbosa2010}.}
+\caption{Mapa de objetivos da persona primária articulando objetivos finais ($OF_1..OF_4$) e instrumentais ($OI\text{-}D_1, OI\text{-}I_1$)~\cite[pp.~176--180]{barbosa2010}.}
 \label{fig:objetivos}
 \end{figure}
 
 \subsection{Cenários de Interação (Sem Widgets) e Alternativas de $C_2$}
-Os cenários abaixo descrevem intenções da persona e respostas do sistema isentas de rótulos literais de tela~\cite{rosson2002,benyon2010}:
+Os cenários abaixo descrevem intenções da persona e respostas do sistema isentas de rótulos literais de tela ou variáveis internas~\cite[pp.~180--182]{barbosa2010},~\cite[pp.~114--122]{benyon2010},~\cite[pp.~159--167]{rosson2002}:
 \begin{itemize}
 \item \textbf{Cenário CI-1 (resolve $CP_1$ em $C_1$):} Lucas inicia sua primeira sessão buscando entender as orientações antes de começar. O sistema mantém o início indisponível enquanto nenhuma modalidade é escolhida. Lucas seleciona a modalidade completa, confirma ciência das regras e avança. Diante de quatro atividades concisas, duas trazem termos ocupacionais opacos; ele solicita tradução prática, reconhece afinidade baixa na atividade burocrática e alta na científica e submete a etapa.
 \item \textbf{Cenário Crítico ($C_2$) -- Duas Alternativas de Design:} Na metade de uma bateria fatigante, Lucas deixou uma atividade incerta na primeira etapa e enfrenta seis atividades extensas na terceira etapa cujas frases iniciais parecem criativas, mas cujo desfecho restringe a função a rotinas burocráticas ou metas comerciais:
   \begin{itemize}
   \item \textbf{Alternativa CI-2A (Texto Integral Estático e Retorno Linear):} Exibe simultaneamente todas as 323 palavras dos seis itens e permite retorno apenas etapa por etapa. Sobrecarga visual induz leitura apenas das linhas iniciais, avaliando itens burocráticos positivamente por \textit{satisficing}; ao ser bloqueado no final pela dúvida pendente, Lucas precisa retroceder duas telas, localizar e ajustar o item e avançar novamente até submeter.
-  \item \textbf{Alternativa CI-2B (Divulgação Progressiva e Visão Consolidada de Salto):} Sob fadiga ($E_t < \theta_{\text{sat}}$), o sistema exibe apenas as primeiras $k_{\text{trunc}}$ palavras (168 palavras iniciais no conjunto) com sinalização clara de continuação sob demanda e mantém acessível um resumo consolidado das etapas. Lucas solicita a leitura integral dos itens resumidos, identifica a restrição final e atribui nota baixa; em seguida consulta a visão consolidada que sinaliza a primeira etapa com dúvida, salta diretamente até ela, corrige a avaliação, remove a dúvida e retorna à etapa final para submeter.
+  \item \textbf{Alternativa CI-2B (Divulgação Progressiva e Visão Consolidada de Salto):} Para conter o cansaço visual, o sistema apresenta inicialmente apenas um excerto conciso de cada atividade extensa (168 palavras iniciais no conjunto) com indicação clara de continuação sob demanda e mantém acessível um resumo consolidado das etapas. Lucas solicita a leitura integral dos itens resumidos, identifica a restrição final e atribui nota baixa; em seguida consulta a visão consolidada que sinaliza a primeira etapa com dúvida, salta diretamente até ela, corrige a avaliação, remove a dúvida e retorna à etapa final para submeter.
   \end{itemize}
 \item \textbf{Novas Perguntas de Design Levantadas~\cite[p.~180]{barbosa2010}:} (Q1) \textit{Dúvida marcada na Etapa~1 deve impedir sair da Etapa~2 ou apenas concluir o bloco?} Bloqueia apenas na submissão final do bloco para não punir a revisão tardia. (Q2) \textit{Ao expandir texto e trocar de etapa, a expansão persiste?} Sim, evitando retrabalho. (Q3) \textit{Abrir definição após votar apaga a nota?} Não; preserva a escolha e permite alteração livre.
 \item \textbf{Cenário CI-3 (resolve $CP_3$ em $V_1$):} Diante de sete propostas de carreira (três com termos opacos e duas extensas), Lucas consulta definições práticas, expande descrições longas, seleciona as três propostas investigativas/artísticas em ordem de prioridade (impedido de duplicar a mesma proposta) e confirma.
@@ -233,12 +233,12 @@ $CP_4$: Empate & CI-4 & $V_2$ (Cong.) & $OF_4 + OI\text{-}I_1 + OI\text{-}D_1$ (
 \end{table}
 
 \section{Esquema Conceitual de Signos Estendido}
-Na Engenharia Semiótica, cada signo articula plano de conteúdo (semântica no domínio) e plano de expressão (marca perceptível), sem confundir-se com o modelo interno de dados~\cite[pp.~182--188, 226--229]{barbosa2010}. A Tabela~\ref{tab:signos} apresenta os 10 signos nucleares da interface (o catálogo integral dos \textbf{16 signos}, incluindo interrupção/abandono explícito e navegação, consta no Apêndice~B), especificando sua representação exata na observação $o_t$ e os eventos gerados no \texttt{.jsonl} real do protótipo~\cite{molic_code}. Os signos de aplicação (\texttt{Atividade.expansao}, \texttt{Atividade.duvida}, \texttt{Resumo.etiqueta}, \texttt{Dilema.slot} e o bloqueio em \texttt{Hexagono.empate}) recebem explicação direta no Sistema de Ajuda (Seção~\ref{sec:ajuda})~\cite[p.~227]{barbosa2010}.
+Na Engenharia Semiótica, cada signo articula plano de conteúdo (semântica no domínio) e plano de expressão (marca perceptível), sem confundir-se com o modelo interno de dados~\cite[pp.~182--188, 226--229]{barbosa2010}. A Tabela~\ref{tab:signos} apresenta os 10 signos nucleares da interface (o catálogo integral dos \textbf{16 signos}, incluindo interrupção/abandono explícito e navegação, consta no Apêndice~B), especificando sua representação exata na observação $o_t$ e os eventos gerados no \texttt{.jsonl} real do protótipo (\texttt{molicMachine.js}~\cite{repoihc}). Os signos de aplicação (\texttt{Atividade.expansao}, \texttt{Atividade.duvida}, \texttt{Resumo.etiqueta}, \texttt{Dilema.slot} e o bloqueio em \texttt{Hexagono.empate}) recebem explicação direta no Sistema de Ajuda (Seção~\ref{sec:ajuda})~\cite[p.~227]{barbosa2010}.
 
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Esquema Conceitual de Signos Estendido (Núcleo de 10 Signos; Signos 11--16 no Apêndice~B)~\cite{barbosa2010,molic_code}.}
+\caption{Esquema Conceitual de Signos Estendido (Núcleo de 10 Signos; Signos 11--16 no Apêndice~B)~\cite[pp.~226--229]{barbosa2010},~\cite{repoihc}.}
 \label{tab:signos}
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}L{2.25cm}L{1.2cm}L{2.35cm}L{2.25cm}L{1.3cm}L{3.25cm}Y@{}}
@@ -249,19 +249,19 @@ Na Engenharia Semiótica, cada signo articula plano de conteúdo (semântica no 
 \texttt{Sessao.regras} & Convenção & Booleano obrigat., def.\ \texttt{false} & Caixa \texttt{CHK\_ACK\_RULES} & Dinâmico & \texttt{rules\_acknowledged} & \texttt{ACTION\_SELECT\_OPTION} \\
 \texttt{Atividade.\newline enunciado} & Domínio & Texto (10--64 pal.), ID posicional neutro & Parágrafo \texttt{CARD\_ITEM[i]} & Est./Din. & \texttt{visible\_text} (c/ $M_1, M_3$; s/ polo) & Leitura / \texttt{was\_truncated} \\
 \texttt{Atividade.\newline afinidade} & Domínio & Inteiro \texttt{\{1..5\}}, def.\ \texttt{null} & Grade \texttt{LIKERT\_\newline OPT[1..5]} & Dinâmico & \texttt{selected\_likert} + legenda 1..5 & \texttt{ACTION\_SELECT\_OPTION} / \texttt{CHANGE\_ANSWER} \\
-\texttt{Atividade.\newline glossario} & Transform. & Tradução prática do jargão & Botão \texttt{BTN\_TOOLTIP[i]} & Metaling. & Oculto até pedido; injeta definição & \texttt{SUPPORT\_TOOLTIP\_OPEN} / \texttt{CLOSE} \\
+\texttt{Atividade.\newline glossario} & Transform. & Tradução prática do jargão & Botão \texttt{BTN\_\allowbreak TOOLTIP[i]} & Metaling. & Oculto até pedido; injeta definição & \texttt{SUPPORT\_TOOLTIP\_OPEN} / \texttt{CLOSE} \\
 \texttt{Atividade.\newline expansao} & Aplicação & Trecho após $k_{\text{trunc}}$ pal. & Botão \texttt{BTN\_EXPAND\_\newline READ[i]} & Metaling. & \texttt{can\_expand\_more} + fala \texttt{EXPANDIR} & \texttt{ACTION\_EXPAND\_READ} \\
-\texttt{Atividade.\newline duvida} & Aplicação & Booleano pendência, def.\ \texttt{false} & Selo âmbar \texttt{BTN\_FLAG\_DOUBT[i]} & Din./Met. & \texttt{doubt\_flagged} + selo na etapa & \texttt{ACTION\_FLAG\_DOUBT} \\
-\texttt{Resumo.\newline etiqueta} & Aplicação & \texttt{\{DOUBT, INCOMPLETE, TIE\}} & Gaveta \texttt{DRAWER\_SUMMARY} & Metaling. & \texttt{steps\_overview[]} + salto ($M_4$) & \texttt{NAV\_SUMMARY\_DRAWER\_OPEN} / \texttt{JUMP\_TO\_STEP} \\
+\texttt{Atividade.\newline duvida} & Aplicação & Booleano pendência, def.\ \texttt{false} & Selo âmbar \texttt{BTN\_FLAG\_\allowbreak DOUBT[i]} & Din./Met. & \texttt{doubt\_flagged} + selo na etapa & \texttt{ACTION\_FLAG\_DOUBT} \\
+\texttt{Resumo.\newline etiqueta} & Aplicação & \texttt{\{DOUBT, INCOMPLETE, TIE\}} & Gaveta \texttt{DRAWER\_\allowbreak SUMMARY} & Metaling. & \texttt{steps\_overview[]} + salto ($M_4$) & \texttt{NAV\_SUMMARY\_DRAWER\_OPEN} / \texttt{JUMP\_TO\_STEP} \\
 \texttt{Dilema.slot} & Aplicação & 3 slots sem duplicar (\texttt{CAND\_01..07}) & Painel \texttt{RANK\_SLOT[1..3]} & Dinâmico & \texttt{rank\_slots} + candidato sai da lista & \texttt{ACTION\_ALLOCATE\_SLOT} / \texttt{CLEAR\_SLOTS} \\
-\texttt{Hexagono.\newline empate} & Dom./Aplic. & Booleano empate topo + escores & Polígono \texttt{HEX\_NODE[R..C]} + \texttt{ALERT\_TIE\_BANNER} & Din./Met. & \texttt{hex\_scores}, \texttt{tie\_detected} + trava \texttt{u:Finalizar} & \texttt{ACTION\_INSPECT\_HEX} / \texttt{TASK\_END} \\
+\texttt{Hexagono.\newline empate} & Dom./Aplic. & Booleano empate topo + escores & Polígono \texttt{HEX\_NODE[R..C]} + \texttt{ALERT\_TIE\_\allowbreak BANNER} & Din./Met. & \texttt{hex\_scores}, \texttt{tie\_detected} + trava \texttt{u:Finalizar} & \texttt{ACTION\_INSPECT\_HEX} / \texttt{TASK\_END} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \section{Modelos de Tarefa: Da HTA ao CTT e ao GOMS}
 \subsection{Reescrita das Tarefas em ConcurTaskTrees (CTT)}
-O modelo \textit{ConcurTaskTrees} (CTT)~\cite[pp.~41--68]{paterno2000},~\cite[pp.~158--164]{barbosa2010} explicita a ordem temporal e a fronteira persona/sistema sobre as HTAs da Fase~II~\cite{fase2}, classificando tarefas em \textbf{Abstrata (\texttt{[A]})}, \textbf{Usuário (\texttt{[U]}, cognitiva não observável)}, \textbf{Interativa (\texttt{[I]}, observável)} e \textbf{Sistema (\texttt{[S]})}. Empregam-se habilitação sequencial ($\gg$), habilitação com passagem de dados ($[]\gg$), escolha ($[]$), independência de ordem ($|=|$), iteração ($T^*$), suspensão/retomada por ajuda ($T_1 \mid> T_2$) e desativação por abandono ou teto ($T_1 [> T_2$). As árvores gráficas completas estão no Apêndice~A (Fig.~\ref{fig:ctt}).
+A Análise Hierárquica de Tarefas (HTA)~\cite[pp.~211--221]{annett1967} congelada na Fase~II~\cite{fase2} estabelece a decomposição lógica de objetivos. Nesta fase, o modelo \textit{ConcurTaskTrees} (CTT)~\cite[pp.~41--68]{paterno2000},~\cite[pp.~158--164]{barbosa2010},~\cite[pp.~589--595]{dix2004} explicita a ordem temporal e a fronteira persona/sistema, classificando tarefas em \textbf{Abstrata (\texttt{[A]})}, \textbf{Usuário (\texttt{[U]}, cognitiva não observável)}, \textbf{Interativa (\texttt{[I]}, observável)} e \textbf{Sistema (\texttt{[S]})}. Empregam-se habilitação sequencial ($\gg$), habilitação com passagem de dados ($[]\gg$), escolha ($[]$), independência de ordem ($|=|$), iteração ($T^*$), suspensão/retomada por ajuda ($T_1 \mid> T_2$) e desativação por abandono ou teto ($T_1 [> T_2$). As árvores gráficas completas estão no Apêndice~A (Fig.~\ref{fig:ctt}).
 
 \begin{itemize}
 \item \textbf{Subdiálogo Reutilizável de Ajuda (\texttt{Ajuda[A]}):}
@@ -276,7 +276,7 @@ $T_{V1} \triangleq \big((\text{AnalisarCand[U]}^{\{7\}} \mid> \text{Ajuda[A]}) [
 $T_{V2} \triangleq \big(\text{LerEmpate[U]} \gg [\text{InspecionarNo[I]}] \gg (\text{CorrigirAnomalia[A]}^{\{2\}} \mid> \text{Ajuda[A]}) \gg \text{VoltarAoHex[I]} \gg \text{Checar[S]} \gg \text{Finalizar[I]}\big)\ [>\ \text{Desistir[I]}$.
 \end{itemize}
 
-\textbf{Divergências Registradas HTA $\to$ CTT/MoLIC:} (1) Em $V_2\text{-}4.2$, a HTA da Fase~II previa captura de erro (CE) ao clicar em finalizar sob empate; na arquitetura concreta~\cite{molic_code}, optou-se por Prevenção Ativa (PA) desabilitando \texttt{BTN\_FINISH\_ASSESSMENT} enquanto \texttt{tie\_detected==true}, mantendo \texttt{ALERT\_TIE\_BANNER} como alerta visível sem inflar falsamente cliques bloqueados; (2) na topologia real de $C_2$, o retorno da Etapa~3 para a Etapa~1 perfaz distância $|\Delta|=2$, de modo que tanto a rota via gaveta quanto a rota linear executam 6 operações de navegação no ida-e-volta ($A_{\text{nav}}=6$), porém a gaveta elimina varreduras intermediárias e escala em $\mathcal{O}(1)$ para $|\Delta|\ge 3$.
+\textbf{Divergências Registradas HTA $\to$ CTT/MoLIC:} (1) Em $V_2\text{-}4.2$, a HTA da Fase~II previa captura de erro (CE) ao clicar em finalizar sob empate; na arquitetura concreta (\texttt{molicMachine.js}~\cite{repoihc}), optou-se por Prevenção Ativa (PA) desabilitando \texttt{BTN\_FINISH\_ASSESSMENT} enquanto \texttt{tie\_detected==true}, mantendo \texttt{ALERT\_TIE\_BANNER} como alerta visível sem inflar falsamente cliques bloqueados; (2) na topologia real de $C_2$, o retorno da Etapa~3 para a Etapa~1 perfaz distância $|\Delta|=2$, de modo que tanto a rota via gaveta quanto a rota linear executam 6 operações de navegação no ida-e-volta ($A_{\text{nav}}=6$), porém a gaveta elimina varreduras intermediárias e escala em $\mathcal{O}(1)$ para $|\Delta|\ge 3$.
 
 \subsection{CMN-GOMS de $C_2$ e Análise KLM das Alternativas}
 Especifica-se o modelo CMN-GOMS~\cite[pp.~142--146]{card1983},~\cite[pp.~423--428]{dix2004} para $C_2$ com métodos alternativos e regras de seleção completas:
@@ -302,12 +302,12 @@ GOAL: CONCLUIR-BLOCO-DENSO-C2
 \end{verbatim}
 }
 
-Na ausência da aula expositiva específica de GOMS/CTT no repositório da disciplina, fundamentam-se as constantes do \textit{Keystroke-Level Model} (KLM) nas obras originais de Card, Moran e Newell~\cite[pp.~28, 264]{card1983}, MacKenzie~\cite[pp.~429, 453]{mackenzie2013}, Dix et al.~\cite[pp.~423--430]{dix2004} e nas diretrizes da Aula~17~\cite[p.~30]{aula17}: posicionamento inicial da mão $H=0{,}40\text{ s}$; apontar $P=1{,}10\text{ s}$; clique completo $BB=0{,}20\text{ s}$ (sem $P$ quando o cursor permanece no mesmo botão~\cite[p.~453]{mackenzie2013}); preparação mental $M=1{,}35\text{ s}$ (Regra~0/1 antes de cada decisão ou transição não antecipada); resposta local do cliente web $R=0{,}10\text{ s}$ (mantendo latência externa de rede $L_{\text{sys}}$ isolada conforme~\cite[p.~30]{aula17}); e leitura de especialista sem fadiga $L(W)=W/4{,}5\text{ s}$ (270 palavras/min~\cite[p.~28]{card1983}). Assim, cada comando em novo alvo soma $C_{\text{novo}}=M+P+BB+R=2{,}75\text{ s}$ e clique repetido no mesmo alvo soma $C_{\text{mesmo}}=M+BB+R=1{,}65\text{ s}$. A Tabela~\ref{tab:klm} compara \texttt{CI-2A} e \texttt{CI-2B} com as contagens lexicais reais de \texttt{tasksData.js}~\cite{tasks_code}.
+Na ausência da aula expositiva específica de GOMS/CTT no repositório da disciplina, fundamentam-se as constantes do \textit{Keystroke-Level Model} (KLM) nas obras originais de Card, Moran e Newell~\cite[pp.~28, 264]{card1983}, MacKenzie~\cite[pp.~429, 453]{mackenzie2013}, Dix et al.~\cite[pp.~423--430]{dix2004} e nas diretrizes da Aula~17~\cite[p.~30]{aula17}: posicionamento inicial da mão $H=0{,}40\text{ s}$; apontar $P=1{,}10\text{ s}$; clique completo $BB=0{,}20\text{ s}$ (sem $P$ quando o cursor permanece no mesmo botão~\cite[p.~453]{mackenzie2013}); preparação mental $M=1{,}35\text{ s}$ (Regra~0/1 antes de cada decisão ou transição não antecipada~\cite[pp.~448--456]{preece2002}); resposta local do cliente web $R=0{,}10\text{ s}$ (mantendo latência externa de rede $L_{\text{sys}}$ isolada conforme~\cite[p.~30]{aula17}); e leitura de especialista sem fadiga $L(W)=W/4{,}5\text{ s}$ (270 palavras/min~\cite[p.~28]{card1983}). Assim, cada comando em novo alvo soma $C_{\text{novo}}=M+P+BB+R=2{,}75\text{ s}$ e clique repetido no mesmo alvo soma $C_{\text{mesmo}}=M+BB+R=1{,}65\text{ s}$. A Tabela~\ref{tab:klm} compara \texttt{CI-2A} e \texttt{CI-2B} com as contagens lexicais reais de \texttt{tasksData.js}~\cite{repoihc}.
 
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Comparação KLM na Cena Crítica de $C_2$ (Etapa~3 [323 pal.] + Revisão Et.~1 + Submissão)~\cite{card1983,mackenzie2013,tasks_code}.}
+\caption{Comparação KLM na Cena Crítica de $C_2$ (Etapa~3 [323 pal.] + Revisão Et.~1 + Submissão)~\cite[pp.~28, 264]{card1983},~\cite[pp.~429, 453]{mackenzie2013},~\cite{repoihc}.}
 \label{tab:klm}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabularx}{\columnwidth}{@{}L{1.8cm}Y C{1.05cm}C{1.05cm}@{}}
@@ -329,18 +329,18 @@ Na ausência da aula expositiva específica de GOMS/CTT no repositório da disci
 {\raggedright\tiny $^*$Devido ao arredondamento individual a 2 casas em (1) e (4), a soma das parcelas impressas difere em 0,01\,s dos totais exatos (15 cliques em 2A vs.\ 21 em 2B). \par}
 \end{table}
 
-\textbf{Decisão Fundamentada (CI-2B):} Embora expandir todos os seis cartões adicione $16{,}50\text{ s}$ no caso especialista, \texttt{CI-2B} corta em \textbf{48,0\%} as palavras visíveis na entrada da Etapa~3 ($323 \to 168$ palavras), protegendo o novato contra \textit{satisficing}~\cite{krosnick1991}, e reduz em \textbf{30,9\%} o tempo puro de navegação de revisão ($13{,}00\text{ s}$ vs.\ $18{,}80\text{ s}$; ou $-26{,}9\%$ incluindo submissão, $15{,}75\text{ s}$ vs.\ $21{,}55\text{ s}$), escalando em $\mathcal{O}(1)$ em vez de $\mathcal{O}(d)$. Estendendo o cálculo com os textos reais de~\cite{tasks_code} e os denominadores congelados da Fase~II, obtêm-se os tempos KLM integrais das quatro tarefas:
+\textbf{Decisão Fundamentada (CI-2B):} Embora expandir todos os seis cartões adicione $16{,}50\text{ s}$ no caso especialista, \texttt{CI-2B} corta em \textbf{48,0\%} as palavras visíveis na entrada da Etapa~3 ($323 \to 168$ palavras), protegendo o novato contra \textit{satisficing}~\cite[p.~215]{krosnick1991}, e reduz em \textbf{30,9\%} o tempo puro de navegação de revisão ($13{,}00\text{ s}$ vs.\ $18{,}80\text{ s}$; ou $-26{,}9\%$ incluindo submissão, $15{,}75\text{ s}$ vs.\ $21{,}55\text{ s}$), escalando em $\mathcal{O}(1)$ em vez de $\mathcal{O}(d)$. Estendendo o cálculo com os textos reais de \texttt{tasksData.js}~\cite{repoihc} e os denominadores congelados da Fase~II, obtêm-se os tempos KLM integrais das quatro tarefas:
 \textbf{$C_1$:} $A_{\text{esp}}{=}8$ ($T_{\text{esp}}{=}34{,}40\text{ s}$), $A_{\text{sup}}{=}12$ ($T_{\text{sup}}{=}47{,}64\text{ s}$);
 \textbf{$C_2$:} $A_{\text{esp}}{=}18$ ($T_{\text{esp}}{=}137{,}23\text{ s}$), $A_{\text{sup}}{=}24$ ($T_{\text{sup}}{=}153{,}73\text{ s}$);
 \textbf{$V_1$:} $A_{\text{esp}}{=}4$ ($T_{\text{esp}}{=}49{,}62\text{ s}$), $A_{\text{sup}}{=}12$ ($T_{\text{sup}}{=}76{,}77\text{ s}$);
 \textbf{$V_2$:} $A_{\text{esp}}{=}9$ ($T_{\text{esp}}{=}42{,}26\text{ s}$), $A_{\text{sup}}{=}12$ ($T_{\text{sup}}{=}52{,}08\text{ s}$).
 
 \subsection{Escopo Declarado do GOMS/KLM}
-O KLM modela apenas execução rotineira sem erros de um especialista~\cite{barbosa2010,preece2002}, cumprindo aqui quatro papéis: comparar \texttt{CI-2A} vs.\ \texttt{CI-2B}, fixar os denominadores $A_{\text{esp}}/A_{\text{sup}}/A_{\text{nav}}$, auditar consistência procedimental e derivar passos da ajuda $L_3$. Ele \textbf{não} é modelo cognitivo de Lucas: o acréscimo de hesitação $\tau_{\text{hes}}$ no pós-processamento é \textbf{(H)} sujeito a validação futura, e nenhum artefato CTT/GOMS é fornecido ao LLM.
+O KLM modela apenas execução rotineira sem erros de um especialista~\cite[pp.~164--166]{barbosa2010},~\cite[pp.~448--456]{preece2002}, cumprindo aqui quatro papéis: comparar \texttt{CI-2A} vs.\ \texttt{CI-2B}, fixar os denominadores $A_{\text{esp}}/A_{\text{sup}}/A_{\text{nav}}$, auditar consistência procedimental e derivar passos da ajuda $L_3$. Ele \textbf{não} é modelo cognitivo de Lucas: o acréscimo de hesitação $\tau_{\text{hes}}$ no pós-processamento é \textbf{(H)} sujeito a validação futura, e nenhum artefato CTT/GOMS é fornecido ao LLM.
 
 \section{Interação como Conversa: MoLIC, Rupturas e MAC}
 \subsection{Modelagem MoLIC, Três Leituras e Máquina de Estados}
-A \textit{Modeling Language for Interaction as Conversation} (MoLIC)~\cite[pp.~16--33]{barbosa2003},~\cite[pp.~201--215]{barbosa2010} unifica a conversa designer--persona nas cenas $S_1$, $S_2[k]$, $S_3$ e $S_4$, com dois acessos ubíquos (\texttt{SummaryDrawer} e \texttt{Ajuda L3}), processos internos caixa-preta e abertura/fechamento explícitos (diagrama completo no Apêndice~A, Fig.~\ref{fig:molic}). A Tabela~\ref{tab:molic3} formaliza as três leituras acopladas e a Eq.~\eqref{eq:molic} define a máquina de estados determinística hierárquica implementada em~\cite{molic_code}:
+A \textit{Modeling Language for Interaction as Conversation} (MoLIC)~\cite[pp.~16--33]{barbosa2003},~\cite[pp.~201--215]{barbosa2010} unifica a conversa designer--persona nas cenas $S_1$, $S_2[k]$, $S_3$ e $S_4$, com dois acessos ubíquos (\texttt{SummaryDrawer} e \texttt{Ajuda L3}), processos internos caixa-preta e abertura/fechamento explícitos (diagrama completo no Apêndice~A, Fig.~\ref{fig:molic}). A Tabela~\ref{tab:molic3} formaliza as três leituras acopladas e a Eq.~\eqref{eq:molic} define a máquina de estados determinística hierárquica~\cite[pp.~541--556]{dix2004} implementada em \texttt{molicMachine.js}~\cite{repoihc}:
 \begin{equation}
 \mathcal{M} = \langle \mathcal{S}, s_0, \Sigma_u, \Sigma_d, U_{\text{valid}}, \delta, M_{\text{ext}} \rangle
 \label{eq:molic}
@@ -350,12 +350,12 @@ onde $s_t \in \mathcal{S}$ armazena cena ativa $c_t$, pilha reversível $\sigma_
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{As Três Leituras de Cada Elemento MoLIC na Implementação~\cite{barbosa2010,molic_code}.}
+\caption{As Três Leituras de Cada Elemento MoLIC na Implementação~\cite[pp.~201--215]{barbosa2010},~\cite{repoihc}.}
 \label{tab:molic3}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{@{}L{1.8cm}L{3.9cm}L{4.5cm}Y@{}}
 \toprule
-\textbf{Elemento MoLIC} & \textbf{Leitura da Persona (Conversa)} & \textbf{Leitura do Agente ($o_t$ ou $u_t$)} & \textbf{Evento no Registro \texttt{.jsonl}~\cite{molic_code}} \\
+\textbf{Elemento MoLIC} & \textbf{Leitura da Persona (Conversa)} & \textbf{Leitura do Agente ($o_t$ ou $u_t$)} & \textbf{Evento no Registro \texttt{.jsonl} (\texttt{molicMachine.js}~\cite{repoihc})} \\
 \midrule
 Cena ($c_t$) & Contexto atual da tarefa ($S_1..S_4$). & Campo \texttt{scene} e \texttt{screen\_content}. & \texttt{scene\_before}, \texttt{scene\_after}, \texttt{step\_before/after}. \\
 Fala \texttt{u:} & Clique/seleção intencional do usuário. & Lista fechada \texttt{available\_utterances} $= U_{\text{valid}}(s_t)$. & \texttt{u\_intended} (LLM) e \texttt{u\_executed} (pós-$M_2$). \\
@@ -373,7 +373,7 @@ Para cada erro previsto, a Tabela~\ref{tab:pppa} aplica Prevenção Passiva (PP)
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{Mapeamento Consistente de Erros em Mecanismos PP, PA, AL, RA e CE (Sem Contradição PA/CE)~\cite{barbosa2010,molic_code}.}
+\caption{Mapeamento Consistente de Erros em Mecanismos PP, PA, AL, RA e CE (Sem Contradição PA/CE)~\cite[pp.~192--198]{barbosa2010},~\cite{repoihc}.}
 \label{tab:pppa}
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}L{1.95cm}L{2.35cm}L{1.4cm}L{4.05cm}L{2.65cm}Y@{}}
@@ -398,7 +398,7 @@ No Método de Avaliação de Comunicabilidade (MAC), treze expressões coloquiai
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Operacionalização de 10 Etiquetas MAC em Eventos Observáveis~\cite{prates2000,barbosa2010} (Status: \textbf{H}).}
+\caption{Operacionalização de 10 Etiquetas MAC em Eventos Observáveis~\cite[pp.~33--36]{prates2000},~\cite[pp.~318--322]{barbosa2010} (Status: \textbf{H}).}
 \label{tab:mac}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabularx}{\columnwidth}{@{}L{2.0cm}Y@{}}
@@ -422,26 +422,26 @@ No Método de Avaliação de Comunicabilidade (MAC), treze expressões coloquiai
 \section{Sistema de Ajuda como Metacomunicação}
 \label{sec:ajuda}
 \subsection{Taxonomia de Dúvidas, Três Camadas e Requisitos de Dix}
-Na Engenharia Semiótica, a ajuda concretiza a metacomunicação sob demanda a partir das dúvidas previsíveis de Silveira~\cite[pp.~58--74]{silveira2002},~\cite[pp.~253--261]{barbosa2010}. A Tabela~\ref{tab:ajuda} mapeia oito categorias às três camadas progressivas (textos literais no Apêndice~B): \textbf{Camada $L_1$} (dicas estáticas locais em escala 1..5, barra de progresso e banners); \textbf{Camada $L_2$} (glossário \texttt{BTN\_TOOLTIP[i]} e expansão \texttt{BTN\_EXPAND\_READ[i]} já integrados no código~\cite{repoihc}); e \textbf{Camada $L_3$} (guia ubíquo em 4 tópicos via modal \texttt{BTN\_GLOBAL\_HELP}, especificado aqui para integração antes do congelamento final \texttt{v1.2.0-frozen}). A Tabela~\ref{tab:dix} verifica os seis requisitos de Dix et al.~\cite[pp.~402--406]{dix2004}.
+Na Engenharia Semiótica, a ajuda concretiza a metacomunicação sob demanda a partir das dúvidas previsíveis de Silveira~\cite[pp.~58--74]{silveira2002},~\cite[pp.~253--261]{barbosa2010}. A Tabela~\ref{tab:ajuda} mapeia oito categorias relevantes às tarefas indicando pergunta típica, \textbf{modelo de design de onde sai a resposta}, camada e conteúdo do preposto (textos literais no Apêndice~B): \textbf{Camada $L_1$} (dicas estáticas locais em escala 1..5, barra de progresso e banners); \textbf{Camada $L_2$} (glossário \texttt{BTN\_TOOLTIP[i]} e expansão \texttt{BTN\_EXPAND\_READ[i]}); e \textbf{Camada $L_3$} (guia ubíquo em 4 tópicos via modal \texttt{HelpModalL3.jsx} acionado por \texttt{BTN\_GLOBAL\_HELP} na cena reversível \texttt{SCENE\_HELP\_L3}, todas integradas no código~\cite{repoihc}). A Tabela~\ref{tab:dix} verifica os seis requisitos de Dix et al.~\cite[pp.~402--406]{dix2004}.
 
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Derivação da Ajuda por Dúvidas de Silveira~\cite{silveira2002,barbosa2010}.}
+\caption{Derivação da Ajuda por Dúvidas de Silveira~\cite[pp.~58--74]{silveira2002},~\cite[pp.~253--261]{barbosa2010}.}
 \label{tab:ajuda}
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabularx}{\columnwidth}{@{}L{1.75cm}L{2.15cm}C{0.72cm}Y@{}}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\columnwidth}{@{}L{1.32cm}L{1.72cm}L{1.42cm}C{0.85cm}Y@{}}
 \toprule
-\textbf{Tipo Dúvida} & \textbf{Pergunta Típica} & \textbf{Cam.} & \textbf{Conteúdo do Preposto} \\
+\textbf{Dúvida} & \textbf{Pergunta Típica} & \textbf{Modelo Fonte} & \textbf{Cam.} & \textbf{Conteúdo do Preposto} \\
 \midrule
-Motivacional & ``Por que não pensar só em salário?'' & $L_1,L_3$ & Nota em $S_1$ + tópico \texttt{COMO\_FUNCIONA}. \\
-Conceitual & ``O que é RIASEC e o código de 3 letras?'' & $L_1,L_3$ & Pílulas em $S_1$, nós em $S_4$ e guia $L_3$. \\
-Descritiva & ``O que faz esse termo catalográfico?'' & $L_2$ & Tradução prática em \texttt{BTN\_TOOLTIP[i]}. \\
-Investigativa & ``Qual o resto do texto resumido?'' & $L_2$ & Revelação integral via \texttt{EXPAND\_READ}. \\
-Procedimental & ``Como reviso dúvida ou refaço slots?'' & $L_3$ & Passo a passo \texttt{REVISAO} e \texttt{DILEMA}. \\
-De Escolha & ``Qual a diferença Completa vs Rápida?'' & $L_1$ & Microcópia nos cartões de \texttt{SELECT\_MODE}. \\
-Navegacional & ``Onde deixei pendência ou empate?'' & $L_1,L_2$ & Barra de progresso + badges na gaveta. \\
-Interpretativa & ``Por que Finalizar está bloqueado?'' & $L_1,L_3$ & \texttt{ALERT\_TIE\_BANNER} explicando empate. \\
+Motivacional & ``Por que não pensar só em salário?'' & Metamens.\ + Mapa Obj. & $L_1,L_3$ & Nota em $S_1$ + tópico \texttt{COMO\_FUNCIONA}. \\
+Conceitual & ``O que é RIASEC e o código 3 letras?'' & Mod.\ Conceit.\ + Domínio & $L_1,L_3$ & Pílulas em $S_1$, nós em $S_4$ e guia $L_3$. \\
+Descritiva & ``O que faz esse termo técnico?'' & Esq.\ Signos (Transform.) & $L_2$ & Tradução prática em \texttt{BTN\_TOOLTIP[i]}. \\
+Investigativa & ``Qual o resto do texto resumido?'' & Esq.\ Signos (Aplicação) & $L_2$ & Revelação integral via \texttt{EXPAND\_READ}. \\
+Procedimental & ``Como reviso dúvida ou refaço slots?'' & CTT + CMN-GOMS & $L_3$ & Passo a passo \texttt{REVISAO} e \texttt{DILEMA}. \\
+De Escolha & ``Qual a diferença Completa vs Rápida?'' & MoLIC ($S_1$) + Signos & $L_1$ & Microcópia nos cartões \texttt{SELECT\_MODE}. \\
+Navegacional & ``Onde deixei pendência ou empate?'' & MoLIC + Gaveta ($M_4$) & $L_1,L_2$ & Barra de progresso + badges na gaveta. \\
+Interpretativa & ``Por que Finalizar está bloqueado?'' & MoLIC ($S_4$) + Regra PA & $L_1,L_3$ & \texttt{ALERT\_TIE\_BANNER} explicando empate. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -449,7 +449,7 @@ Interpretativa & ``Por que Finalizar está bloqueado?'' & $L_1,L_3$ & \texttt{AL
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Verificação dos Requisitos de Suporte de Dix et al.~\cite[p.~402--406]{dix2004}.}
+\caption{Verificação dos Requisitos de Suporte de Dix et al.~\cite[pp.~402--406]{dix2004}.}
 \label{tab:dix}
 \setlength{\tabcolsep}{3.2pt}
 \begin{tabularx}{\columnwidth}{@{}L{1.85cm}C{0.78cm}Y@{}}
@@ -467,13 +467,13 @@ Discrição & Sim & Nenhum \textit{pop-up} abre automaticamente; controle 100\% 
 \end{table}
 
 \subsection{Registro por Camada, Igualdade e Agente de Ajuda $\neq$ UX-Agent}
-Para preservar compatibilidade estrita com a Fase~II, a taxa de suporte semiótico permanece definida sobre \textit{tooltips} por item com jargão ($r_{\text{sup},L2\text{-tip}} = N_{\text{tooltip,únicos}} / N_{\text{jargão}}$, retornando \texttt{ND} em $C_2$ onde $N_{\text{jargão}}=0$), enquanto expansões ($U_{\text{exp}}$ em $L_2$) e acessos ao guia ($r_{\text{sup},L3} = N_{\text{guia}} / |S_{\text{visitadas}}|$) são contabilizados separadamente no mesmo log \texttt{.jsonl}~\cite{fase2}. O conteúdo de $L_1..L_3$ é idêntico para humanos e para o \textit{UX-Agent}, chegando a $o_t$ somente após solicitação explícita \texttt{u:} e permanecendo congelado em $V_1, V_2$ (sem ajuda adaptativa~\cite[p.~264]{barbosa2010}).
+Para preservar compatibilidade estrita com a Fase~II, a taxa de suporte semiótico permanece definida sobre \textit{tooltips} por item com jargão ($r_{\text{sup},L2\text{-tip}} = N_{\text{tooltip,únicos}} / N_{\text{jargão}}$, retornando \texttt{ND} em $C_2$ onde $N_{\text{jargão}}=0$), enquanto expansões ($U_{\text{exp}}$ em $L_2$) e acessos ao guia ($r_{\text{sup},L3} = N_{\text{guia}} / |S_{\text{visitadas}}|$) são contabilizados separadamente no mesmo log \texttt{.jsonl}~\cite{fase2}. Tanto nas tarefas de calibração ($C_1, C_2$) quanto nas de validação ($V_1, V_2$), o conteúdo de $L_1..L_3$ é idêntico para humanos e para o \textit{UX-Agent}, chegando a $o_t$ somente após solicitação explícita \texttt{u:} e permanecendo congelado (sem ajuda adaptativa~\cite[p.~264]{barbosa2010},~\cite[pp.~408--411]{dix2004}; em $V_1, V_2$ nenhuma redação de ajuda é ajustada pós-congelamento).
 
 Por fim, rejeitam-se assistentes proativos no estilo \textit{Microsoft Clippy} --- criticados por violarem discrição e controle do usuário~\cite[p.~412]{dix2004},~\cite[p.~158]{preece2002}: a interface \textbf{não contém} agente de ajuda; toda ajuda é passiva. O \textit{UX-Agent}, ao contrário, situa-se fora da interface como simulador da persona sob teste~\cite[pp.~415--420]{benyon2010}.
 
 \section{Interface Concreta, Acoplamento e Congelamento}
 \subsection{Arquitetura de Acoplamento e Fronteira de Informação}
-A aplicação concreta (implementada \textit{client-side} em React~18, Vite~5 e Tailwind~CSS~\cite{repoihc}, esboçada na Fig.~\ref{fig:wireframes}) acopla-se ao executor sintético conforme a Fig.~\ref{fig:acoplamento}. A cada passo $t$: (1) o tradutor $\Phi(s_t, E_t, \theta_r)$ gera $o_t$ aplicando truncamento ($M_1$), mascaramento lexical ($M_3$) e ocultação da gaveta na ablação ($M_4$); (2) o construtor do prompt entrega ao modelo \texttt{gemini-2.5-flash} ($T{=}0{,}2$, \texttt{topP}${=}0{,}95$) exclusivamente o perfil I-A da persona, o objetivo da tarefa, $o_t$ sanitizado e a lista fechada \texttt{available\_utterances}~\cite{llm_code}; (3) o validador sintático confere \texttt{u\_prop} $\in U_{\text{valid}}(s_t)$ (até 2 retentativas); (4) sob sobrecarga ($C_{\text{dom}} > \kappa_{\text{wm}}$), $M_2$ pode perturbar o clique com $p_{\text{slip}}$; e (5) a máquina MoLIC atualiza $s_{t+1}$, evolui $E_{t+1}$, aciona o verificador externo $M_{\text{ext}}$ e grava \textbf{29 campos} por entrada \texttt{.jsonl} (dentre os quais o teste de fumaça \texttt{smokeTest.mjs} valida \textbf{19 campos nucleares}~\cite{smoke_code}). Garante-se $\mathcal{I}_{\text{LLM}} \cap \mathcal{S}_{\text{intern}} = \emptyset$ por identificadores neutros (\texttt{STEP1\_CARD2}, \texttt{CAND\_01..07}) e guarda em tempo de execução.
+A aplicação concreta (implementada \textit{client-side} em React~18, Vite~5 e Tailwind~CSS~\cite{repoihc}, esboçada na Fig.~\ref{fig:wireframes}) acopla-se ao executor sintético conforme a Fig.~\ref{fig:acoplamento}. A cada passo $t$: (1) o tradutor $\Phi(s_t, E_t, \theta_r)$ em \texttt{observationTranslator.js} gera $o_t$ aplicando truncamento ($M_1$), mascaramento lexical ($M_3$) e ocultação da gaveta na ablação ($M_4$); (2) o construtor do prompt em \texttt{llmAgent.js} entrega ao modelo \texttt{gemini-2.5-flash} ($T{=}0{,}2$, \texttt{topP}${=}0{,}95$) exclusivamente o perfil I-A da persona, o objetivo da tarefa, $o_t$ sanitizado e a lista fechada \texttt{available\_utterances}~\cite{repoihc}; (3) o validador sintático confere \texttt{u\_prop} $\in U_{\text{valid}}(s_t)$ (até 2 retentativas); (4) sob sobrecarga ($C_{\text{dom}} > \kappa_{\text{wm}}$), $M_2$ pode perturbar o clique com $p_{\text{slip}}$; e (5) a máquina MoLIC atualiza $s_{t+1}$, evolui $E_{t+1}$, aciona o verificador externo $M_{\text{ext}}$ (\texttt{verifierAndMac.js}) e grava \textbf{29 campos} por entrada \texttt{.jsonl} (dentre os quais o teste de fumaça \texttt{smokeTest.mjs} valida os campos nucleares e a invariância determinística~\cite{repoihc}). Garante-se $\mathcal{I}_{\text{LLM}} \cap \mathcal{S}_{\text{intern}} = \emptyset$ por identificadores neutros (\texttt{STEP1\_CARD2}, \texttt{CAND\_01..07}) e guarda em tempo de execução.
 
 \begin{figure}[t]
 \centering
@@ -503,12 +503,12 @@ A aplicação concreta (implementada \textit{client-side} em React~18, Vite~5 e 
 \subsection{Verificação Pré-Congelamento e Declaração de Congelamento}
 Executou-se verificação técnica em três frentes antes do congelamento:
 \begin{enumerate}
-\item \textbf{Inspeção Semiótica Sumária~\cite{leitao2009,barbosa2010}:} A inspeção das telas $S_1..S_4$ detectou que, se o badge \texttt{TIE} desaparecesse na gaveta logo após a edição de apenas um dos dois cartões anômalos, o usuário encerraria $S_4$ prematuramente; ajustou-se o critério para manter \texttt{TIE} dentro da margem técnica ($\le 4$ pts de diferença~\cite{molic_code}, registrado em \texttt{DR-06}).
-\item \textbf{Auditoria de Vazamento (\texttt{observationTranslator.js}):} A função recursiva \texttt{assertInformationBoundary(o\_t)} bloqueia uma lista negra explícita de \textbf{21 chaves internas} (\texttt{E\_t, E0, theta, alpha, theta\_sat, k\_trunc, kappa\_wm, p0, beta, tau\_amb, gamma\_sup, delta\_jump, tau\_hes, polo\_riasec, jargon\_score, jargon\_term, is\_inverted, expected\_likert, is\_target\_ia, klm, anomalousCardIds}), sem violações em nenhuma cena~\cite{obs_code}.
-\item \textbf{Piloto Técnico de Instrumentação (\texttt{smokeTest.mjs}):} O script \texttt{npm run smoke} validou determinismo de \texttt{FULL\_60}, contagem lexical ($C_1 \le 22\text{w}$; $C_2$ Etapa~3 entre $52$--$64\text{w}$), execução dos 5 cenários $\times$ 4 condições (\texttt{seed=1001}) e presença dos \textbf{19 campos nucleares} no \texttt{.jsonl} sem falhas~\cite{smoke_code}. Registra-se apenas que o modal \texttt{L3} (\texttt{BTN\_GLOBAL\_HELP}), já especificado no Apêndice~B, deve ser acoplado à UI antes da geração final de dados sintéticos.
+\item \textbf{Inspeção Semiótica Sumária~\cite[pp.~65--88]{leitao2009},~\cite[pp.~323--332]{barbosa2010}:} A inspeção das telas $S_1..S_4$ detectou que, se o badge \texttt{TIE} desaparecesse na gaveta logo após a edição de apenas um dos dois cartões anômalos, o usuário encerraria $S_4$ prematuramente; ajustou-se o critério para manter \texttt{TIE} dentro da margem técnica ($\le 4$ pts de diferença em \texttt{molicMachine.js}~\cite{repoihc}, registrado em \texttt{DR-06}).
+\item \textbf{Auditoria de Vazamento (\texttt{observationTranslator.js}):} A função recursiva \texttt{assertInformationBoundary(o\_t)} bloqueia uma lista negra explícita de \textbf{21 chaves internas} (\texttt{E\_t, E0, theta, alpha, theta\_sat, k\_trunc, kappa\_wm, p0, beta, tau\_amb, gamma\_sup, delta\_jump, tau\_hes, polo\_riasec, jargon\_score, jargon\_term, is\_inverted, expected\_likert, is\_target\_ia, klm, anomalousCardIds}), sem violações em nenhuma cena~\cite{repoihc}.
+\item \textbf{Piloto Técnico de Instrumentação (\texttt{smokeTest.mjs}):} O script \texttt{npm run smoke} validou determinismo de \texttt{FULL\_60}, contagem lexical ($C_1 \le 22\text{w}$; $C_2$ Etapa~3 entre $52$--$64\text{w}$), integração do modal \texttt{HelpModalL3.jsx} (\texttt{BTN\_GLOBAL\_HELP} / \texttt{MODAL\_HELP\_L3}), execução dos 5 cenários $\times$ 4 condições (\texttt{seed=1001}) e presença dos campos obrigatórios no \texttt{.jsonl} sem falhas~\cite{repoihc}.
 \end{enumerate}
 
-\textbf{Declaração de Congelamento (\texttt{v1.2.0-frozen}):} Após integrar o modal $L_3$, permanecem congelados a interface $S_1..S_4$, os 16 signos, os textos $L_1..L_3$, os parâmetros $\theta_r$, o prompt fixo, o verificador $M_{\text{ext}}$ e as tarefas $V_1, V_2$; qualquer alteração futura requer nova versão e reinício da calibração.
+\textbf{Declaração de Congelamento (\texttt{v1.2.0-frozen}):} Com as camadas $L_1..L_3$ acopladas e verificadas, permanecem congelados a interface $S_1..S_4$, os 16 signos, os textos $L_1..L_3$, os parâmetros $\theta_r$, o prompt fixo, o verificador $M_{\text{ext}}$ e as tarefas $V_1, V_2$; qualquer alteração futura requer nova versão e reinício da calibração.
 
 \section{Conclusão}
 Este artigo concretizou o modelo da Fase~II em um design de IHC centrado na comunicação, rastreável e alinhado ao código do protótipo RIASEC/Savickas. A articulação entre Tabela~$T\times U\times C\times I\times G$, metamensagem, Jakobson, cenários sem widgets, CTT/CMN-GOMS/KLM, MoLIC livre de contradições \texttt{PA/CE}, 10 etiquetas MAC observáveis, ajuda em três camadas e fronteira de informação com 21 chaves vedadas estabelece a base metodológica pronta para a etapa de execução experimental.
@@ -525,28 +525,23 @@ Este artigo concretizou o modelo da Fase~II em um design de IHC centrado na comu
 \bibitem{desouza2005} C. S. de Souza, \textit{The Semiotic Engineering of Human-Computer Interaction}. Cambridge, MA: MIT Press, 2005.
 \bibitem{leitao2009} C. S. de Souza and C. F. Leitão, \textit{Semiotic Engineering Methods for Scientific Research in HCI}. San Rafael, CA: Morgan \& Claypool, 2009.
 \bibitem{dix2004} A. Dix, J. Finlay, G. D. Abowd, and R. Beale, \textit{Human-Computer Interaction}, 3rd ed. Harlow: Pearson, 2004.
-\bibitem{schon1983} D. A. Schön, \textit{The Reflective Practitioner}. New York, NY: Basic Books, 1983.
+\bibitem{schon1983} D. A. Schön, \textit{The Reflective Practitioner: How Professionals Think in Action}. New York, NY: Basic Books, 1983.
 \bibitem{silveira2002} M. S. Silveira, ``Metacomunicação designer--usuário na interação humano-computador: Design e construção do sistema de ajuda,'' Tese de Doutorado, PUC-Rio, Rio de Janeiro, 2002.
-\bibitem{repoihc} J. V. N. Costa, A. S. Mesquita, and A. M. Oliveira, ``IHC\_Trabalho: Protótipo RIASEC e Simulador UX-Agent (\texttt{README.md}),'' Repositório Git, 2026. [Online]. Available: \url{https://github.com/JV-NC/IHC_Trabalho}
-\bibitem{aula17} A. Pena Lara, ``Aula 17: Personas, Cenários e Especificação de Métricas do UX-Agent,'' Slides da Disciplina de IHC, CEFET-MG, 2026, pp. 9--36.
+\bibitem{repoihc} J. V. N. Costa, A. S. Mesquita, and A. M. Oliveira, ``IHC\_Trabalho: Protótipo RIASEC e Simulador UX-Agent (\texttt{src/}, \texttt{scripts/}, \texttt{README.md}),'' Repositório Git, 2026. [Online]. Available: \url{https://github.com/JV-NC/IHC_Trabalho}
 \bibitem{ospp2019} Open-Source Psychometrics Project, ``Holland code (RIASEC) test raw data (48-item inventory),'' 2019. [Online]. Available: \url{https://openpsychometrics.org/_rawdata/}
+\bibitem{aula17} A. Pena Lara, ``Aula 17: Personas, Cenários e Especificação de Métricas do UX-Agent,'' Slides da Disciplina de IHC, CEFET-MG, 2026, pp. 9--36.
+\bibitem{reason1990} J. Reason, \textit{Human Error}. Cambridge: Cambridge University Press, 1990.
+\bibitem{prates2000} R. O. Prates, C. S. de Souza, and S. D. J. Barbosa, ``A method for evaluating the communicability of user interfaces,'' \textit{Interactions}, vol. 7, no. 1, pp. 31--38, 2000.
 \bibitem{lgpd2018} Brasil, ``Lei nº 13.709, de 14 de agosto de 2018 (LGPD),'' \textit{Diário Oficial da União}, Brasília, DF, 2018.
 \bibitem{cns2016} Conselho Nacional de Saúde, ``Resolução nº 510, de 7 de abril de 2016,'' Brasília, DF, 2016.
 \bibitem{conrad2006} F. G. Conrad, M. F. Schober, and M. P. Couper, ``Clarifying question meaning in a web survey,'' \textit{Public Opinion Quarterly}, vol. 70, no. 1, pp. 40--69, 2006.
-\bibitem{persona_cfg} J. V. N. Costa et al., ``\texttt{src/data/personaConfig.js} e \texttt{src/engine/mechanisms.js},'' Repositório \textit{IHC\_Trabalho}, 2026.
-\bibitem{benyon2010} D. Benyon, \textit{Designing Interactive Systems}, 2nd ed. Harlow: Pearson, 2010.
-\bibitem{rosson2002} M. B. Rosson and J. M. Carroll, \textit{Usability Engineering: Scenario-Based Development of HCI}. San Francisco, CA: Morgan Kaufmann, 2002.
-\bibitem{reason1990} J. Reason, \textit{Human Error}. Cambridge: Cambridge University Press, 1990.
-\bibitem{prates2000} R. O. Prates, C. S. de Souza, and S. D. J. Barbosa, ``A method for evaluating the communicability of user interfaces,'' \textit{Interactions}, vol. 7, no. 1, pp. 31--38, 2000.
-\bibitem{molic_code} J. V. N. Costa et al., ``\texttt{src/engine/molicMachine.js} e \texttt{verifierAndMac.js},'' Repositório \textit{IHC\_Trabalho}, 2026.
+\bibitem{benyon2010} D. Benyon, \textit{Designing Interactive Systems: A Comprehensive Guide to HCI and Interaction Design}, 2nd ed. Harlow: Pearson, 2010.
+\bibitem{rosson2002} M. B. Rosson and J. M. Carroll, \textit{Usability Engineering: Scenario-Based Development of Human-Computer Interaction}. San Francisco, CA: Morgan Kaufmann, 2002.
+\bibitem{annett1967} J. Annett and K. D. Duncan, ``Task analysis and training design,'' \textit{Occupational Psychology}, vol. 41, pp. 211--221, 1967.
 \bibitem{paterno2000} F. Paternò, \textit{Model-Based Design and Evaluation of Interactive Applications}. London: Springer, 2000.
 \bibitem{card1983} S. K. Card, T. P. Moran, and A. Newell, \textit{The Psychology of Human-Computer Interaction}. Hillsdale, NJ: Lawrence Erlbaum, 1983.
 \bibitem{mackenzie2013} I. S. MacKenzie, \textit{Human-Computer Interaction: An Empirical Research Perspective}. Waltham, MA: Morgan Kaufmann, 2013.
-\bibitem{tasks_code} J. V. N. Costa et al., ``\texttt{src/data/tasksData.js},'' Repositório \textit{IHC\_Trabalho}, 2026.
 \bibitem{barbosa2003} S. D. J. Barbosa and M. G. d. Paula, ``Designing and evaluating interaction as conversation: A modeling language based on semiotic engineering,'' in \textit{DSV-IS 2003}, LNCS, vol. 2844. Berlin: Springer, 2003, pp. 16--33.
-\bibitem{llm_code} J. V. N. Costa et al., ``\texttt{src/engine/llmAgent.js},'' Repositório \textit{IHC\_Trabalho}, 2026.
-\bibitem{obs_code} J. V. N. Costa et al., ``\texttt{src/engine/observationTranslator.js},'' Repositório \textit{IHC\_Trabalho}, 2026.
-\bibitem{smoke_code} J. V. N. Costa et al., ``\texttt{scripts/smokeTest.mjs},'' Repositório \textit{IHC\_Trabalho}, 2026.
 \end{thebibliography}
 
 \clearpage
@@ -641,12 +636,12 @@ As Figuras~\ref{fig:ctt}, \ref{fig:molic} e \ref{fig:wireframes} apresentam as �
 \draw (v1c.east) -- node[op]{$\gg$} (v1d.west);
 \draw (v1d.east) -- node[op]{$[>$} (v1e.west);
 
-\node[ctt, fill=gray!12] (v2root) at (5.3,-6.65) {\textbf{[A] Tarefa Congelada $V_2$: Desempate}};
-\node[ctt] (v2a) at (1.5,-7.75) {[U] Empate};
-\node[ctt] (v2b) at (3.6,-7.75) {[I] Nó Hex};
-\node[ctt] (v2c) at (5.9,-7.75) {[A] Corrigir$^{\{2\}}$};
-\node[ctt] (v2d) at (8.2,-7.75) {[I] Finaliz.};
-\node[ctt] (v2e) at (10.2,-7.75) {[I] Desistir};
+\node[ctt, fill=gray!12] (v2root) at (4.8,-6.65) {\textbf{[A] Tarefa Congelada $V_2$: Desempate}};
+\node[ctt] (v2a) at (1.1,-7.75) {[U] Empate};
+\node[ctt] (v2b) at (3.1,-7.75) {[I] Nó Hex};
+\node[ctt] (v2c) at (5.3,-7.75) {[A] Corrigir$^{\{2\}}$};
+\node[ctt] (v2d) at (7.5,-7.75) {[I] Finaliz.};
+\node[ctt] (v2e) at (9.35,-7.75) {[I] Desistir};
 \draw (v2root.south) -- (v2a.north);
 \draw (v2root.south) -- (v2b.north);
 \draw (v2root.south) -- (v2c.north);
@@ -658,7 +653,7 @@ As Figuras~\ref{fig:ctt}, \ref{fig:molic} e \ref{fig:wireframes} apresentam as �
 \draw (v2d.east) -- node[op]{$[>$} (v2e.west);
 \end{tikzpicture}%
 }
-\caption{Árvores CTT consolidadas das quatro tarefas ($C_1, C_2, V_1, V_2$), sem sobreposição de operadores~\cite{paterno2000}.}
+\caption{Árvores CTT consolidadas das quatro tarefas ($C_1, C_2, V_1, V_2$), sem sobreposição de operadores~\cite[pp.~41--68]{paterno2000},~\cite[pp.~589--595]{dix2004}.}
 \label{fig:ctt}
 \end{figure*}
 
@@ -705,7 +700,7 @@ As Figuras~\ref{fig:ctt}, \ref{fig:molic} e \ref{fig:wireframes} apresentam as �
 \draw[-{Latex[length=1.8mm]}] (s4.west) -- node[above]{\texttt{d:OK}} (fim.east);
 \end{tikzpicture}%
 }
-\caption{Diagrama MoLIC completo do papel \textit{Respondente Vocacional}, com nó inicial, nó terminal, falas de ruptura \texttt{CE} e acesso ubíquo de interrupção~\cite{barbosa2003}.}
+\caption{Diagrama MoLIC completo do papel \textit{Respondente Vocacional}, com nó inicial, nó terminal, falas de ruptura \texttt{CE} e acesso ubíquo de interrupção~\cite[pp.~16--33]{barbosa2003},~\cite[pp.~201--215]{barbosa2010}.}
 \label{fig:molic}
 \end{figure*}
 
@@ -772,7 +767,7 @@ Completam o catálogo dos \textbf{16 signos} da Tabela~\ref{tab:signos}:
 (4) \texttt{DILEMA\_E\_EMPATE}: \textit{``No Dilema, aloque 3 trilhas nos Slots 1--3 (`Limpar Slots' reinicia). No Radar, se houver empate técnico no topo, use a Gaveta para revisar etapas marcadas com TIE antes de finalizar.''}
 
 \section{Rastreabilidade Ponta a Ponta e Design Rationale}
-As Tabelas~\ref{tab:rastreab} e \ref{tab:qoc} consolidam a rastreabilidade ponta a ponta e o registro formal de \textit{Design Rationale} (QOC)~\cite{dix2004}.
+As Tabelas~\ref{tab:rastreab} e \ref{tab:qoc} consolidam a rastreabilidade ponta a ponta e o registro formal de \textit{Design Rationale} (QOC)~\cite[pp.~241--248]{dix2004}.
 
 \begin{table*}[t]
 \centering
@@ -804,10 +799,10 @@ $V_2$ & $OF_4, OI\text{-}I_1$ / CI-4 (Cong.) & \texttt{Hexagono.empate}, \texttt
 \toprule
 \textbf{ID} & \textbf{Questão} & \textbf{Opções} & \textbf{Critérios} & \textbf{Decisão e Justificativa} & \textbf{St.} \\
 \midrule
-DR-01 & Apresentar textos 52--64w e revisar em $C_2$? & O1 (\texttt{CI-2A}): integral + linear. O2 (\texttt{CI-2B}): progressivo + gaveta. & Carga visual inicial~\cite{sweller1988}; navegação $\mathcal{O}(1)$ vs.\ $\mathcal{O}(d)$; OSPP. & \textbf{O2 (\texttt{CI-2B}):} $-48{,}0\%$ palavras iniciais e $-30{,}9\%$ trajeto de revisão ($13{,}00$ vs.\ $18{,}80\text{ s}$). & H \\
+DR-01 & Apresentar textos 52--64w e revisar em $C_2$? & O1 (\texttt{CI-2A}): integral + linear. O2 (\texttt{CI-2B}): progressivo + gaveta. & Carga visual inicial~\cite[p.~259]{sweller1988}; navegação $\mathcal{O}(1)$ vs.\ $\mathcal{O}(d)$; OSPP. & \textbf{O2 (\texttt{CI-2B}):} $-48{,}0\%$ palavras iniciais e $-30{,}9\%$ trajeto de revisão ($13{,}00$ vs.\ $18{,}80\text{ s}$). & H \\
 DR-02 & Exigir tooltip antes do Likert (PA)? & O1: PA trava Likert. O2: PP+RA voluntária. & Comparador OSPP; validade de $R_e$; não intrusão em $S_C$. & \textbf{O2:} PA eliminaria enganos semânticos e puniria adultos experientes ($S_C$). & E \\
-DR-03 & Quando a dúvida marcada bloqueia? & O1: saída da etapa atual. O2: submissão final do bloco. & Liberdade reflexiva~\cite{savickas2005}; utilidade de revisão tardia. & \textbf{O2:} travar na saída inviabilizaria marcar dúvida para voltar depois. & P \\
-DR-04 & Como oferecer ajuda sem intrudir? & O1: assistente proativo (Clippy). O2: $L_1..L_3$ passivas. & Discrição e controle~\cite{dix2004}; Regra~2. & \textbf{O2:} texto de $L_2/L_3$ entra em $o_{t+1}$ apenas após fala \texttt{u:} explícita. & P \\
+DR-03 & Quando a dúvida marcada bloqueia? & O1: saída da etapa atual. O2: submissão final do bloco. & Liberdade reflexiva~\cite[p.~48]{savickas2005}; utilidade de revisão tardia. & \textbf{O2:} travar na saída inviabilizaria marcar dúvida para voltar depois. & P \\
+DR-04 & Como oferecer ajuda sem intrudir? & O1: assistente proativo (Clippy). O2: $L_1..L_3$ passivas. & Discrição e controle~\cite[pp.~406, 412]{dix2004}; Regra~2. & \textbf{O2:} texto de $L_2/L_3$ entra em $o_{t+1}$ apenas após fala \texttt{u:} explícita. & P \\
 DR-05 & Como nomear cards em $o_t$? & O1: IDs semânticos. O2: IDs posicionais neutros. & Fronteira $\mathcal{I}_{\text{LLM}} \cap \mathcal{S}_{\text{intern}}=\emptyset$. & \textbf{O2:} \texttt{STEP1\_CARD2}, \texttt{CAND\_01} auditados por \texttt{assertInformationBoundary}. & E \\
 DR-06 & Quando manter selo \texttt{TIE} na gaveta? & O1: empate exato apenas. O2: margem técnica $\le 4$ pts. & Inspeção semiótica; prevenir encerramento precoce. & \textbf{O2:} preserva visibilidade até correção completa dos dois itens anômalos. & H \\
 \bottomrule

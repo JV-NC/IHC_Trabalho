@@ -21,6 +21,11 @@
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
 \begin{document}
 
 \title{Projeto de Interação e Implementação de Sistema Instrumentado com Agente Proxy (\textit{UXAgent}) para Avaliação Vocacional RIASEC}
@@ -120,7 +125,7 @@ O Sistema Instrumentado implementa 100\% \textit{client-side} em JavaScript/Reac
 \end{equation}
 \item \textbf{Máquina MoLIC e Barreiras (\texttt{molicMachine.js}):} Emite falas \texttt{d:} e lista $U_{\text{valid}}(s_t)$, aplicando \textbf{PA} ou \textbf{CE} de modo mutuamente excludente (Seção~V-B).
 \item \textbf{Tradutor $o_t$ (\texttt{observationTranslator.js}):} Aplica $M_1, M_3, M_4$ e \texttt{assertInformationBoundary(o\_t)} bloqueando recursivamente 21 chaves (\texttt{FORBIDDEN\_KEYS}).
-\item \textbf{Política de Decisão (\texttt{llmAgent.js}) e Tempo Comportamental:} Suporta \texttt{gemini-2.5-flash} ($T{=}0{,}2$, saída JSON Schema) e \texttt{MockAgent} determinístico sobre $o_t$. O tempo comportamental segue o padrão KLM unificado (Eq.~\eqref{eq:tsim})~\cite{card1980,mackenzie2013}:
+\item \textbf{Política de Decisão (\texttt{llmAgent.js}) e Tempo Comportamental:} Em \texttt{requestAgentDecision}, conecta-se via REST (\texttt{fetch} POST) ao endpoint \texttt{v1beta/\allowbreak models/\allowbreak gemini-2.5-flash:\allowbreak generateContent} ($T{=}0{,}2$, \texttt{topP}${=}0{,}95$, \texttt{responseMimeType: "application/json"}), enviando \texttt{SYSTEM\_\allowbreak PROMPT\_\allowbreak LUCAS} e apenas histórico curto + $o_t$ auditado; \texttt{validate\allowbreak Utterance\allowbreak Against\allowbreak Observation} impõe escolha estrita em \texttt{available\_\allowbreak utterances} ($U_{\text{valid}}(s_t)$) com até 2 retentativas corretivas automáticas, coexistindo com \texttt{decideWithMockAgent} para varredura determinística offline sobre o mesmo $o_t$. O tempo comportamental segue o KLM unificado (Eq.~\eqref{eq:tsim})~\cite{card1980,mackenzie2013}:
 \begin{equation}
 t_{\text{sim},t} = t_{\text{KLM},v2}(u_t) + \tau_{\text{hes},r}\big((1 - E_t) + \mathbb{I}[\text{jargão}]\big)
 \label{eq:tsim}
@@ -142,7 +147,7 @@ onde $t_{\text{KLM},v2} = H_1 + C_{\text{alvo}} + L(W)$ ($H{=}0{,}40\text{ s}$, 
 \node[box, below=0.45cm of b3] (b4) {\textbf{4. Proxy LLM / Mock} \\ \texttt{llmAgent.js} $\to u_{\text{prop}}$};
 \node[box, below=0.45cm of b1] (b5) {\textbf{5. Executor + $M_2$} \\ Checa $U_{\text{valid}}$; injeta $p_{\text{slip}}$};
 \node[box, below=0.45cm of b5] (b6) {\textbf{6. Barreiras PP/PA/CE} \\ Transição + fala $d_{t+1}$};
-\node[box, below=0.45cm of $(b6.south)!0.5!(b4.south)$, text width=5.4cm] (b7) {\textbf{7--8. Verificador $M_{\text{ext}}$ + Detector MAC + Log \texttt{.jsonl}} \\ \texttt{verifierAndMac\_v2.js} (29 campos base + 10 MAC; $V_1, V_2$ travadas)};
+\node[box, below=0.45cm of $(b6.south)!0.5!(b4.south)$, text width=5.4cm] (b7) {\textbf{7--8. Verificador $M_{\text{ext}}$ + Detector MAC + Log \texttt{.jsonl}} \\ \texttt{verifierAndMac.js} (29 campos base + 10 MAC; $V_1, V_2$ travadas)};
 
 \draw[-{Latex[length=1.6mm]}] (b1) -- node[above]{$\theta_r$} (b2);
 \draw[-{Latex[length=1.6mm]}] (b2) -- node[right]{$s_t$} (b3);
@@ -153,12 +158,12 @@ onde $t_{\text{KLM},v2} = H_1 + C_{\text{alvo}} + L(W)$ ($H{=}0{,}40\text{ s}$, 
 \draw[-{Latex[length=1.6mm]}] (b6.south) -- (b7.north);
 \end{tikzpicture}%
 }
-\caption{Arquitetura desacoplada dos oito subsistemas implementada sobre \texttt{src/engine/}~\cite{repoihc} e \texttt{verifierAndMac\_v2.js}.}
+\caption{Arquitetura desacoplada dos oito subsistemas implementada em \texttt{src/engine/} (\texttt{molicMachine.js}, \texttt{observationTranslator.js}, \texttt{llmAgent.js} e \texttt{verifierAndMac.js})~\cite{repoihc}.}
 \label{fig:arq}
 \end{figure}
 
 \section{Instrumentação: Tabela de Métricas (3 Blocos) e Regras MAC}
-Atendendo integralmente à Aula~17~\cite[pp.~18, 30, 34--36]{aula17}, definem-se os \textbf{três blocos normativos de métricas}: \textbf{Bloco~1} (Especificação de Usabilidade na Tabela~\ref{tab:spec}), \textbf{Bloco~2} (Dicionário Operacional na Tabela~\ref{tab:dict}, com \textbf{exclusão explícita de Satisfação/autorrelato do LLM}) e \textbf{Bloco~3} (10 Regras MAC puramente observáveis na Tabela~\ref{tab:macrules}, somado à coluna \textit{Métrica Afetada} na Tabela~X do Anexo~E1.4). Abaixo consta um registro real capturado em \texttt{C2\_SP.jsonl} (E3) ilustrando um lapso capturado por \texttt{CE}:
+Atendendo integralmente à Aula~17~\cite[pp.~18, 30, 34--36]{aula17}, definem-se os \textbf{três blocos normativos de métricas}: \textbf{Bloco~1} (Especificação de Usabilidade na Tabela~\ref{tab:spec}), \textbf{Bloco~2} (Dicionário Operacional na Tabela~\ref{tab:dict}, com \textbf{exclusão explícita de Satisfação/autorrelato do LLM}) e \textbf{Bloco~3} (10 Regras MAC puramente observáveis na Tabela~\ref{tab:macrules}, somado à coluna \textit{Métrica(s) Afetada(s)} na Tabela~\ref{tab:pppae1} do Anexo~E1.4). Abaixo consta um registro real capturado em \texttt{C2\_SP.jsonl} (E3) ilustrando um lapso capturado por \texttt{CE}:
 
 {\tiny
 \begin{verbatim}
@@ -225,9 +230,9 @@ Tempo ($T_{\text{sim}}, L_{\text{sys}}$) & Eq.~\eqref{eq:tsim}; latência API se
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}L{2.25cm}L{2.25cm}L{1.85cm}Y@{}}
 \toprule
-\textbf{Etiqueta MAC} & \textbf{Classe Cognitiva~\cite{reason1990}} & \textbf{Mecanismo} & \textbf{Predicado Observável no Log \texttt{.jsonl} (\texttt{verifierAndMac\_v2.js})} \\
+\textbf{Etiqueta MAC} & \textbf{Classe Cognitiva~\cite{reason1990}} & \textbf{Mecanismo} & \textbf{Predicado Observável no Log \texttt{.jsonl} (\texttt{verifierAndMac.js})} \\
 \midrule
-1. \textit{``O que é isso?''} & Mediação compensatória & RA / Ajuda ($\mid>$) & \texttt{u\_id == 'u:PedirAjuda'} ou \texttt{'u:InspecionarNoHex'} diante de item opaco/resumido. \\
+1. \textit{``O que é isso?''} & Mediação compensatória & RA / Ajuda ($\mid>$) & \texttt{u\_id == 'u:PedirAjuda'} ou \texttt{'u:Inspecionar\allowbreak NoHex'} diante de item opaco/resumido. \\
 2. \textit{``Socorro!''} & Ajuda procedimental & Subdiálogo $L_3$ & \texttt{u\_id == 'u:AbrirAjudaGeral'} acionando modal ubíquo de 4 tópicos. \\
 3. \textit{``Epa!''} & Deslize corrigido (Slip) & PP + RA & \texttt{u:AlterarLikert} em até 2 passos após escolha no mesmo \texttt{target}, ou \texttt{u:LimparSlots}. \\
 4. \textit{``Por que não funciona?''} & Lapso de omissão & CE (\texttt{blocked=true}) & \texttt{blocked\_by\_barrier == true} (\texttt{d:AlertaMarcarRegras}, \texttt{d:BloquearAvanco}, \texttt{d:ExigirTresSlots}). \\
@@ -242,19 +247,19 @@ Tempo ($T_{\text{sim}}, L_{\text{sys}}$) & Eq.~\eqref{eq:tsim}; latência API se
 \end{table*}
 
 \section{Piloto nas Tarefas $C_1$ e $C_2$ vs.\ KLM}
-O piloto rodou estritamente sobre $C_1$ e $C_2$ (com $V_1, V_2$ intactas) via \texttt{runPilotE3.mjs} invocando o motor real de~\cite{repoihc} com \texttt{verifierAndMac\_v2.js} e política determinística \texttt{MockAgent} ($L_{\text{sys}}{=}0\text{ ms}$): $n_{S_C}{=}30$, $n_{S_P}{=}30$ (\texttt{C1\_SC.jsonl}..\texttt{C2\_SP.jsonl}) e ablação $n_{\text{ab}}{=}15$ em $C_2$ ($M_4{=}\text{off}$). O pacote E3 validou \textbf{2.217} observações com \textbf{0 vazamentos}. Todos os valores da Tabela~\ref{tab:piloto} foram computados por script (\texttt{tabela\_iv\_calculada.json}).
+Enquanto a interface interativa (\texttt{App.jsx} + \texttt{llmAgent.js}) opera ao vivo conectada ao \texttt{gemini-2.5-flash} mediante chave de API na barra experimental (demonstrada em E5), a varredura em lote do pacote E3 (135 sessões estritamente sobre $C_1$ e $C_2$, mantendo $V_1, V_2$ intactas) foi executada via \texttt{runPilotE3.mjs} invocando o motor real de~\cite{repoihc} (\texttt{verifierAndMac.js}) sob política determinística \texttt{MockAgent} ($L_{\text{sys}}{=}0\text{ ms}$) para reprodutibilidade integral sem exposição de credenciais ou bloqueio de cota: $n_{S_C}{=}30$ e $n_{S_P}{=}30$ por tarefa (\texttt{C1\_SC.jsonl}..\texttt{C2\_SP.jsonl}), mais ablação $n_{\text{ab}}{=}15$ em $C_2$ ($M_4{=}\text{off}$). O pacote E3 exporta os \textit{prompts} e contextos exatos enviados ao LLM a cada etapa (\texttt{prompts\_e\_contextos\_e3.json}) e auditou \textbf{2.217} observações com \textbf{0 vazamentos}. Todos os valores da Tabela~\ref{tab:piloto} provêm de \texttt{tabela\_iv\_calculada.json}.
 
 \begin{table*}[t]
 \centering
 \scriptsize
 \caption{Resultados do Piloto Real em $C_1$ e $C_2$ sobre o Motor \texttt{IHC\_Trabalho} vs.\ KLM Unificado [DADOS SINTÉTICOS -- UXAGENT].}
 \label{tab:piloto}
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabularx}{\textwidth}{@{}L{2.7cm}L{2.1cm}L{2.15cm}L{2.25cm}L{2.1cm}L{2.25cm}Y@{}}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{}L{2.45cm}L{1.85cm}L{1.95cm}L{2.05cm}L{1.90cm}L{2.05cm}Y@{}}
 \toprule
 \textbf{Métrica} & \textbf{KLM $C_1$} & \textbf{$C_1$ Neutro ($S_C, 30$)} & \textbf{$C_1$ Persona ($S_P, 30$)} & \textbf{KLM $C_2$} & \textbf{$C_2$ Neutro ($S_C, 30$)} & \textbf{$C_2$ Persona ($S_P, 30$) / Abl.\ ($M_4{=}\text{off}, 15$)} \\
 \midrule
-1. Sucesso ($S_\tau$) {[}IC95\%{]} & 100,0\% & 100,0\% {[}88,6; 100{]} & 100,0\% {[}88,6; 100{]} & 100,0\% & 100,0\% {[}88,6; 100{]} & $S_P$: 100\% {[}88,6;100{]}; Abl.: 100\% {[}79,6;100{]} \\
+1. Sucesso ($S_\tau$) {[}IC95\%{]} & 100,0\% & 100,0\% {[}88,6; 100{]} & 100,0\% {[}88,6; 100{]} & 100,0\% & 100,0\% {[}88,6; 100{]} & $S_P$: 100\% {[}88,6; 100{]}; Abl.: 100\% {[}79,6; 100{]} \\
 2. Taxa de Erros ($R_e$) & 0,000 ($N_{\text{op}}{=}6$) & $0{,}000 \pm 0{,}000$ & $0{,}000 \pm 0{,}000$ & 0,000 ($N_{\text{op}}{=}14$) & $0{,}000 \pm 0{,}000$ & $S_P$: $0{,}019 \pm 0{,}032$ ($0{,}27$/ses.); Abl.: $0{,}019 \pm 0{,}033$ \\
 -- Reason (Slip/Lapse/Mist.) & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & $S_P$: 0\% / 100\% ($8\times$) / 0\% obs.$^*$ \\
 3. Ações ($A_{\text{exec}}$) & $8{,}00$ ($12{,}00$ sup.) & $8{,}00 \pm 0{,}00$ & $10{,}00 \pm 0{,}00$ & $18{,}00$ ($24{,}00$ sup.) & $18{,}00 \pm 0{,}00$ & $S_P$: $24{,}63 \pm 1{,}16$; Abl.: $26{,}53 \pm 1{,}30$ \\
@@ -264,14 +269,14 @@ O piloto rodou estritamente sobre $C_1$ e $C_2$ (com $V_1, V_2$ intactas) via \t
 6. Rupturas MAC (Totais) & 0 rupturas & 0 rupturas & $60\times$ \textit{``O que é isso?''} & 0 rupturas & 0 rupturas & $S_P$: $191\times$ \textit{``O que''}, $8\times$ \textit{``Por que''}. Abl.: $94\times$ \textit{``O que''}, $+15\times$ \textit{``Vai de outro''}, $+15\times$ \textit{``Cadê?''} \\
 \bottomrule
 \end{tabularx}
-\vspace{1pt}
-{\raggedright\tiny $^*$Nota de auditoria: o módulo $M_2$ também injetou 15 deslizes adjacentes $1{\to}2$ em $C_2$ ($S_P$); como ambos permanecem na faixa válida $[1,2]$, o agente aceitou sem autocorreção (\textit{``Epa!''}). Em $C_1$ ($S_P$), $A_{\text{exec}}{=}10{,}00$ contra $A_{\text{sup}}{=}12$ porque tooltips inline em React não exigem clique explícito de fechamento. \par}
+\vspace{1.5pt}
+\parbox{\textwidth}{\raggedright\tiny $^*$Nota de auditoria: o módulo $M_2$ também injetou 15 deslizes adjacentes $1{\to}2$ em $C_2$ ($S_P$); como ambos permanecem na faixa válida $[1,2]$, o agente aceitou sem autocorreção (\textit{``Epa!''}). Em $C_1$ ($S_P$), $A_{\text{exec}}{=}10{,}00$ contra $A_{\text{sup}}{=}12$ porque tooltips inline em React não exigem clique explícito de fechamento.}
 \end{table*}
 
 \textbf{Análise do Piloto:} (1) O comparador neutro ($S_C$) reproduziu com exatidão determinística as ações ótimas ($8{,}00$ em $C_1$ e $18{,}00$ em $C_2$, $R_e{=}0{,}000$), provando zero atrito artificial na MoLIC; a diferença residual de tempo ($+9{,}0\%$ em $C_1$ e $+9{,}9\%$ em $C_2$) deve-se à leitura adicional da tela inicial $S_1$ e dos 4 cartões visíveis ao retornar à Etapa~1. (2) Na persona ($S_P$), $M_3$ elevou $r_{\text{sup}}$ em $C_1$ de $0\%$ para $100{,}0\%$ ($T_{\text{sim}}{=}47{,}79\text{ s}$, $+0{,}3\%$ frente ao $T_{\text{KLM,sup}}{=}47{,}64\text{ s}$), enquanto em $C_2$ $M_1$ gerou $5{,}37$ expansões/sessão ($191\times$ \textit{``O que é isso?''}) e $M_2$ causou 8 lapsos capturados por \texttt{CE} ($R_e{=}0{,}019 \pm 0{,}032$, $8\times$ \textit{``Por que não funciona?''}). (3) Na ablação $M_4{=}\text{off}$ ($n{=}15$), $A_{\text{nav}}$ subiu exatamente $+2{,}00$ ações ($6{,}27 \to 8{,}27$) e todas as 15 execuções dispararam \textit{``Cadê?''} e \textit{``Vai de outro jeito.''}, validando a detecção observável do impacto da gaveta sem qualquer bug topológico.
 
 \section{Ameaças à Validade}
-(1) \textbf{Vazamentos residuais na superfície semiótica:} mitigados por códigos posicionais neutros (\texttt{STEP1\_CARD2}, \texttt{CAND\_01..07}) auditados por \texttt{assertInformationBoundary} em todas as 2.217 observações. (2) \textbf{Abstração sensório-motora:} o agente processa JSON e não visão foveal~\cite{nielsen2010} nem apontamento contínuo~\cite{mackenzie2013}; por isso $T_{\text{sim}}$ (Eq.~\eqref{eq:tsim}) aproxima a latência comportamental sem substituir cronometragem humana. (3) \textbf{Política determinística vs.\ LLM ao vivo:} o piloto E3 rodou sobre \texttt{MockAgent} determinístico integrado ao motor real para viabilizar auditoria reprodutível de 135 sessões com $L_{\text{sys}}{=}0$; a execução ao vivo com \texttt{gemini-2.5-flash} e o acoplamento do modal $L_3$ na interface precedem a validação cega em $V_1, V_2$. (4) \textbf{Acoplamento entre mecanismos:} tentativas retidas por \texttt{CE} somam $A_{\text{exec}}$ e $R_e$, mas a perda lexical de $E_t$ só ocorre uma vez por item avaliado.
+(1) \textbf{Vazamentos residuais na superfície semiótica:} mitigados por códigos posicionais neutros (\texttt{STEP1\_CARD2}, \texttt{CAND\_01..07}) auditados por \texttt{assertInformationBoundary} em todas as 2.217 observações. (2) \textbf{Abstração sensório-motora:} o agente processa JSON e não visão foveal~\cite{nielsen2010} nem apontamento contínuo~\cite{mackenzie2013}; por isso $T_{\text{sim}}$ (Eq.~\eqref{eq:tsim}) aproxima a latência comportamental sem substituir cronometragem humana. (3) \textbf{Varredura determinística em lote vs.\ inferência LLM ao vivo:} embora o cliente REST \texttt{requestAgentDecision} (\texttt{gemini-2.5-flash}) e todas as três camadas de ajuda ($L_1..L_3$, incluindo \texttt{HelpModalL3.jsx}) estejam integrados na aplicação interativa, o lote de 135 sessões do pacote E3 empregou o \texttt{MockAgent} determinístico sobre $o_t$ ($L_{\text{sys}}{=}0$) para assegurar auditoria reprodutível sem chave secreta no Git; em execuções estocásticas do LLM ($T{=}0{,}2$), espera-se variância adicional na decisão de pedir ajuda e em enganos semânticos antes da validação cega em $V_1, V_2$. (4) \textbf{Acoplamento entre mecanismos:} tentativas retidas por \texttt{CE} somam $A_{\text{exec}}$ e $R_e$, mas a perda lexical de $E_t$ só ocorre uma vez por item avaliado.
 
 \section{Conclusão}
 Este trabalho apresentou o Projeto de Interação e a Implementação do Sistema Instrumentado do \textit{UXAgent} alinhados integralmente à Aula~17~\cite{aula17}, ao Design~v3 e ao repositório \texttt{JV-NC/IHC\_Trabalho}~\cite{repoihc}. A adoção da Tabela de Métricas em 3 blocos, a unificação KLM, a eliminação da contradição PA/CE, a geração do pacote real E3 apenas em $C_1$ e $C_2$ e o detector observável de 10 etiquetas MAC deixam o sistema auditado, livre de vazamentos e pronto para demonstração funcional e validação futura em $V_1, V_2$.
@@ -279,7 +284,6 @@ Este trabalho apresentou o Projeto de Interação e a Implementação do Sistema
 \FloatBarrier
 \begingroup
 \raggedbottom
-\IEEEtriggeratref{16}
 \begin{thebibliography}{99}
 \bibitem{enunciadop3} A. Pena Lara, ``Desenvolvimento e Implementação do UX-Agent (Parte I -- PI e Parte II -- ISI),'' Depto.\ Comp., CEFET-MG, Divinópolis, 2026.
 \bibitem{aula17} A. Pena Lara, ``Aula 17: Personas, Cenários e Especificação de Métricas do UX-Agent,'' Slides de IHC, CEFET-MG, 2026, pp.~9--36.
@@ -367,40 +371,41 @@ A Fig.~\ref{fig:molic_pi} e a Tabela~\ref{tab:molictab} formalizam o diagrama Mo
 
 \begin{figure*}[t]
 \centering
-\resizebox{\textwidth}{!}{%
+\resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
     every node/.style={font=\tiny},
-    cena/.style={draw, thick, rounded corners=3pt, fill=white, align=left, inner sep=4pt, text width=3.9cm},
-    proc/.style={draw, fill=black, text=white, align=center, inner sep=4pt, text width=1.8cm, font=\tiny\bfseries},
-    ubiq/.style={draw, dashed, rounded corners=2pt, fill=gray!14, align=center, inner sep=4pt, text width=7.2cm},
-    startdot/.style={circle, fill=black, inner sep=2.6pt},
-    enddot/.style={circle, draw=black, thick, inner sep=3.2pt, path picture={\fill (path picture bounding box.center) circle (1.9pt);}}
+    cena/.style={draw, thick, rounded corners=3pt, fill=white, align=left, inner sep=3.2pt, text width=3.9cm},
+    proc/.style={draw, fill=black, text=white, align=center, inner sep=3.2pt, text width=1.8cm, font=\tiny\bfseries},
+    ubiq/.style={draw, dashed, rounded corners=2pt, fill=gray!14, align=center, inner sep=3pt, text width=7.3cm},
+    startdot/.style={circle, fill=black, inner sep=2.4pt},
+    enddot/.style={circle, draw=black, thick, inner sep=3.0pt, path picture={\fill (path picture bounding box.center) circle (1.8pt);}}
 ]
-\node[startdot] (ini) at (-11.0, 1.4) {};
-\node[cena] (s1) at (-7.6, 1.4) {\textbf{CENA $S_1$: Onboarding}\\\textbullet\ \texttt{u:SelecionarModo(m)}\\\textbullet\ \texttt{u:MarcarCienciaRegras(b)}\\\textbullet\ [PA: modo$\neq\emptyset$] \texttt{u:Iniciar}};
-\node[proc] (p1) at (-3.1, 1.4) {Checar Regras};
-\node[cena] (s2) at (1.7, 1.4) {\textbf{CENA $S_2[k]$: Cartões RIASEC}\\\textbullet\ \texttt{u:Selecionar|AlterarLikert}\\\textbullet\ \texttt{u:PedirAjuda(TOOLTIP|EXP.)}\\\textbullet\ \texttt{u:MarcarDuvida} / \texttt{Avancar}};
-\node[proc] (p2) at (6.6, 1.4) {Validar Bloco};
+\node[startdot] (ini) at (-11.0, 1.2) {};
+\node[cena] (s1) at (-7.6, 1.2) {\textbf{CENA $S_1$: Onboarding}\\\textbullet\ \texttt{u:SelecionarModo(m)}\\\textbullet\ \texttt{u:MarcarCienciaRegras(b)}\\\textbullet\ [PA: modo$\neq\emptyset$] \texttt{u:Iniciar}};
+\node[proc] (p1) at (-3.1, 1.2) {Checar Regras};
+\node[cena] (s2) at (1.7, 1.2) {\textbf{CENA $S_2[k]$: Cartões RIASEC}\\\textbullet\ \texttt{u:Selecionar|AlterarLikert}\\\textbullet\ \texttt{u:PedirAjuda(TOOLTIP|EXP.)}\\\textbullet\ \texttt{u:MarcarDuvida} / \texttt{Avancar}};
+\node[proc] (p2) at (6.6, 1.2) {Validar Bloco};
 
-\node[cena] (s4) at (-7.6, -2.0) {\textbf{CENA $S_4$: Radar Hexagonal}\\\textbullet\ \texttt{u:InspecionarNoHex(polo)}\\\textbullet\ [AL: empate] \texttt{d:AlertaEmpate}\\\textbullet\ [PA: $\neg$empate] \texttt{u:Finalizar}};
-\node[enddot] (fim) at (-11.0, -2.0) {};
-\node[cena] (s3) at (1.7, -2.0) {\textbf{CENA $S_3$: Dilema $7\to 3$}\\\textbullet\ \texttt{u:PedirAjuda(TOOLTIP|EXP.)}\\\textbullet\ [PA: livre] \texttt{u:AlocarSlot}\\\textbullet\ \texttt{u:LimparSlots} / \texttt{u:Submeter}};
-\node[proc] (p3) at (6.6, -2.0) {Validar 3 Slots};
+\node[cena] (s4) at (-7.6, -1.75) {\textbf{CENA $S_4$: Radar Hexagonal}\\\textbullet\ \texttt{u:InspecionarNoHex(polo)}\\\textbullet\ [AL: empate] \texttt{d:AlertaEmpate}\\\textbullet\ [PA: $\neg$empate] \texttt{u:Finalizar}};
+\node[enddot] (fim) at (-11.0, -1.75) {};
+\node[cena] (s3) at (1.7, -1.75) {\textbf{CENA $S_3$: Dilema $7\to 3$}\\\textbullet\ \texttt{u:PedirAjuda(TOOLTIP|EXP.)}\\\textbullet\ [PA: livre] \texttt{u:AlocarSlot}\\\textbullet\ \texttt{u:LimparSlots} / \texttt{u:Submeter}};
+\node[proc] (p3) at (6.6, -1.75) {Validar 3 Slots};
 
-\node[ubiq] (uaj) at (-4.3, -4.8) {\textbf{UBÍQUO: Ajuda Geral ($L_3$)} --- \texttt{u:AbrirAjudaGeral} $\leftrightarrow$ \texttt{u:FecharAjudaGeral}};
-\node[ubiq] (ugav) at (4.3, -4.8) {\textbf{UBÍQUO: Gaveta (\texttt{SummaryDrawer})} --- \texttt{u:AbrirResumo} $\to$ \texttt{u:SaltarParaEtapa(k)}};
+\node[ubiq] (uaj) at (-4.3, -4.15) {\textbf{UBÍQUO: Ajuda Geral ($L_3$)} --- \texttt{u:AbrirAjudaGeral} $\leftrightarrow$ \texttt{u:FecharAjudaGeral}};
+\node[ubiq] (ugav) at (4.3, -4.15) {\textbf{UBÍQUO: Gaveta (\texttt{SummaryDrawer})} --- \texttt{u:AbrirResumo} $\to$ \texttt{u:SaltarParaEtapa(k)}};
+\node[ubiq, text width=16.0cm, fill=gray!8] (uab) at (0, -5.05) {\textbf{INTERRUPÇÃO UBÍQUA ($[>$):} \texttt{u:AbandonarTarefa} ou teto $A_{\max}$ $\longrightarrow$ \texttt{TASK\_END(INTERRUPTED)} (\textit{``Desisto.''}) $\to \odot$};
 
 \draw[-{Latex[length=1.8mm]}] (ini) -- (s1.west);
 \draw[-{Latex[length=1.8mm]}] (s1.east) -- node[above]{\texttt{u:Iniciar}} (p1.west);
 \draw[-{Latex[length=1.8mm]}] (p1.east) -- node[above]{\texttt{d:ExibirEt(1)}} (s2.west);
-\draw[dashed,-{Latex[length=1.8mm]}] (p1.south) |- (-5.3, 0.25) -| node[pos=0.25,below]{\texttt{d:AlertaMarcarRegras [CE]}} (s1.south);
+\draw[dashed,-{Latex[length=1.8mm]}] (p1.south) |- (-5.3, 0.15) -| node[pos=0.25,below]{\texttt{d:AlertaMarcarRegras [CE]}} (s1.south);
 \draw[-{Latex[length=1.8mm]}] (s2.east) -- node[above]{\texttt{u:Avancar}} (p2.west);
-\draw[dashed,-{Latex[length=1.8mm]}] (p2.north) -- ++(0,0.48) -| node[pos=0.25,above]{\texttt{d:BloquearAvanco [CE]}} (s2.north);
-\draw[-{Latex[length=1.8mm]}] (p2.south) -- (6.6, -0.45) -| node[pos=0.25,above]{\texttt{d:ExibirRadar ($V_2$/\texttt{COMPLETA})}} (s4.north);
-\draw[-{Latex[length=1.8mm]}] (p2.east) -- (8.3, 1.4) |- (8.3, -0.8) -| node[pos=0.22,above]{\texttt{d:ExibirDilema ($V_1$)}} (s3.north);
+\draw[dashed,-{Latex[length=1.8mm]}] (p2.north) -- ++(0,0.42) -| node[pos=0.25,above]{\texttt{d:BloquearAvanco [CE]}} (s2.north);
+\draw[-{Latex[length=1.8mm]}] (p2.south) -- (6.6, -0.35) -| node[pos=0.25,above]{\texttt{d:ExibirRadar ($V_2$/\texttt{COMPLETA})}} (s4.north);
+\draw[-{Latex[length=1.8mm]}] (p2.east) -- (8.3, 1.2) |- (8.3, -0.7) -| node[pos=0.22,above]{\texttt{d:ExibirDilema ($V_1$)}} (s3.north);
 \draw[-{Latex[length=1.8mm]}] (s3.east) -- node[above]{\texttt{u:Subm.}} (p3.west);
-\draw[dashed,-{Latex[length=1.8mm]}] (p3.south) -- (6.6, -3.1) -| node[pos=0.25,above]{\texttt{d:ExigirTresSlots [CE]}} (s3.south);
-\draw[-{Latex[length=1.8mm]}] (p3.east) -- (8.3, -2.0) |- (8.3, -3.75) -| node[pos=0.25,below]{\texttt{d:ExibirRadar / d:OK ($V_1$)}} (s4.south);
+\draw[dashed,-{Latex[length=1.8mm]}] (p3.south) -- (6.6, -2.75) -| node[pos=0.25,above]{\texttt{d:ExigirTresSlots [CE]}} (s3.south);
+\draw[-{Latex[length=1.8mm]}] (p3.east) -- (8.3, -1.75) |- (8.3, -3.35) -| node[pos=0.25,below]{\texttt{d:ExibirRadar / d:OK ($V_1$)}} (s4.south);
 \draw[-{Latex[length=1.8mm]}] (s4.west) -- node[above]{\texttt{d:OK}} (fim.east);
 \end{tikzpicture}%
 }
@@ -435,18 +440,18 @@ A Tabela~\ref{tab:pppae1} assegura consistência PA/CE mútua e inclui a coluna 
 \scriptsize
 \caption{Matriz Completa PP, PA, AL, RA, CE, Ruptura MAC e Métrica(s) Afetada(s) (Sem Contradição PA/CE).}
 \label{tab:pppae1}
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabularx}{\textwidth}{@{}L{1.8cm}L{1.95cm}L{1.95cm}L{2.05cm}L{2.1cm}L{2.05cm}L{2.0cm}Y@{}}
 \toprule
 \textbf{Operação} & \textbf{PP} & \textbf{PA} & \textbf{AL} & \textbf{RA} & \textbf{CE} & \textbf{MAC} & \textbf{Métrica(s) Afetada(s)} \\
 \midrule
-Iniciar s/ modo ($S_1$) & Aviso pré-requisito & \texttt{BTN\_\allowbreak START} travado s/ modo & Botão esmaecido & Selecionar modo em \texttt{SELECT\_\allowbreak MODE} & --- (PA impede erro) & --- & $A_{\text{exec}}$ (evita erro; preserva $R_e$) \\[2pt]
-Ciência regras ($S_1$) & Destaque item ``2'' & --- (sem PA) & Borda âmbar & Marcar caixa e reenviar & \texttt{d:Alerta\allowbreak MarcarRegras} & \textit{``Por que não funciona?''} & $R_{e,\text{lapse}}, A_{\text{exec}}, B_{\text{Por que}}$ \\[2pt]
-Jargão ($S_2, S_3$) & Ícone \texttt{?} visível & --- (sem PA) & Rótulo termo opaco & Abrir \texttt{TOOLTIP} e alterar nota & --- (permite erro) & \textit{``O que é isso?''} / \textit{``Pra mim está bom''} & $S_\tau, R_{e,\text{mist}}, r_{\text{sup}}$ \\[2pt]
-Texto longo ($S_2, S_3$) & Selo ``Resumo'' & --- (sem PA) & Chamada ``Ler mais'' & Expandir (\texttt{EXPANDIR}) e editar & --- (permite erro) & \textit{``O que é isso?''} / \textit{``Pra mim está bom''} & $S_\tau, R_{e,\text{mist}}, U_{\text{exp}}$ \\[2pt]
-Deslize ($S_2, S_3$) & Realce de escolha & --- (sem PA) & Feedback visual imediato & \texttt{Alterar\allowbreak Likert} / \texttt{Limpar\allowbreak Slots} & --- & \textit{``Epa!''} / \textit{``Assim não dá!''} & $R_{e,\text{slip}}, A_{\text{exec}}$ \\[2pt]
-Avançar/dúvida ($S_2$) & Contador + bandeira & --- (sem PA) & Badge \texttt{DOUBT} na gaveta & Saltar via gaveta e desmarcar & \texttt{d:Bloquear\allowbreak Avanco} & \textit{``Por que não funciona?''} / \textit{``Vai de outro jeito.''} & $R_{e,\text{lapse}}, A_{\text{nav}}, A_{\text{exec}}$ \\[2pt]
-Slots $7{\to}3$ ($S_3$) & Contagem \texttt{k/3} & Bloqueia card já alocado & Selo ``Slot \#k'' & \texttt{Limpar\allowbreak Slots} e alocar & \texttt{d:Exigir\allowbreak TresSlots} ($<3$) & \textit{``Por que não funciona?''} / \textit{``Epa!''} & $S_\tau, R_{e,\text{lapse}}$ \\[2pt]
+Iniciar s/ modo ($S_1$) & Aviso pré-requisito & \texttt{BTN\_\allowbreak START} travado s/ modo & Botão esmaecido & Selecionar modo em \texttt{SELECT\_\allowbreak MODE} & --- (PA impede erro) & --- & $A_{\text{exec}}$ (evita erro; preserva $R_e$) \\[1pt]
+Ciência regras ($S_1$) & Destaque item ``2'' & --- (sem PA) & Borda âmbar & Marcar caixa e reenviar & \texttt{d:Alerta\allowbreak MarcarRegras} & \textit{``Por que não funciona?''} & $R_{e,\text{lapse}}, A_{\text{exec}}, B_{\text{Por que}}$ \\[1pt]
+Jargão ($S_2, S_3$) & Ícone \texttt{?} visível & --- (sem PA) & Rótulo termo opaco & Abrir \texttt{TOOLTIP} e alterar nota & --- (permite erro) & \textit{``O que é isso?''} / \textit{``Pra mim está bom''} & $S_\tau, R_{e,\text{mist}}, r_{\text{sup}}$ \\[1pt]
+Texto longo ($S_2, S_3$) & Selo ``Resumo'' & --- (sem PA) & Chamada ``Ler mais'' & Expandir (\texttt{EXPANDIR}) e editar & --- (permite erro) & \textit{``O que é isso?''} / \textit{``Pra mim está bom''} & $S_\tau, R_{e,\text{mist}}, U_{\text{exp}}$ \\[1pt]
+Deslize ($S_2, S_3$) & Realce de escolha & --- (sem PA) & Feedback visual imediato & \texttt{Alterar\allowbreak Likert} / \texttt{Limpar\allowbreak Slots} & --- & \textit{``Epa!''} / \textit{``Assim não dá!''} & $R_{e,\text{slip}}, A_{\text{exec}}$ \\[1pt]
+Avançar/dúvida ($S_2$) & Contador + bandeira & --- (sem PA) & Badge \texttt{DOUBT} na gaveta & Saltar via gaveta e desmarcar & \texttt{d:Bloquear\allowbreak Avanco} & \textit{``Por que não funciona?''} / \textit{``Vai de outro jeito.''} & $R_{e,\text{lapse}}, A_{\text{nav}}, A_{\text{exec}}$ \\[1pt]
+Slots $7{\to}3$ ($S_3$) & Contagem \texttt{k/3} & Bloqueia card já alocado & Selo ``Slot \#k'' & \texttt{Limpar\allowbreak Slots} e alocar & \texttt{d:Exigir\allowbreak TresSlots} ($<3$) & \textit{``Por que não funciona?''} / \textit{``Epa!''} & $S_\tau, R_{e,\text{lapse}}$ \\[1pt]
 Desempate ($S_4$) & Legenda + escores & \texttt{BTN\_\allowbreak FINISH} travado se empate & \texttt{ALERT\_TIE\_\allowbreak BANNER} + \texttt{TIE} ($\le 4$) & Inspecionar nó C + gaveta & --- (PA impede clique final) & \textit{``O que é isso?''} & $S_\tau, A_{\text{nav}}$ \\
 \bottomrule
 \end{tabularx}
@@ -457,19 +462,19 @@ Desempate ($S_4$) & Legenda + escores & \texttt{BTN\_\allowbreak FINISH} travado
 \scriptsize
 \caption{Estratificação do Sistema de Ajuda Sob Demanda por Tipo de Dúvida~\cite{silveira2002,shneiderman2010}.}
 \label{tab:ajudae1}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}L{2.35cm}L{3.0cm}L{3.55cm}L{3.75cm}Y@{}}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{}L{2.45cm}L{2.95cm}L{3.55cm}L{3.75cm}Y@{}}
 \toprule
 \textbf{Estrato de Dúvida} & \textbf{Pergunta da Persona} & \textbf{Fala Requerida} & \textbf{Conteúdo Entregue ($o_{t+1}$)} & \textbf{Evento e Métrica} \\
 \midrule
-1. Semiótica ($L_2$) & ``O que faz esse termo técnico?'' & \texttt{u:PedirAjuda\allowbreak(TOOLTIP,i)} & Tradução cotidiana $\le 20$ pal.; atenua $E_t$ por $(1{-}\gamma_{\text{sup}})$. & \texttt{SUPPORT\_\allowbreak TOOLTIP\_OPEN} ($U_{\text{sup}}, r_{\text{sup}}$) \\[2pt]
-2. Informacional ($L_2$) & ``Qual a condição final omitida?'' & \texttt{u:PedirAjuda\allowbreak(EXPANDIR,i)} & Restaura palavras após $k_{\text{trunc}}$ (cláusula \texttt{[C]/[E]}). & \texttt{ACTION\_\allowbreak EXPAND\_READ} ($U_{\text{exp}}$) \\[2pt]
-3. Procedimental ($L_3$) & ``Como revisar dúvidas ou desempate?'' & \texttt{u:AbrirAjudaGeral} (modal $L_3$)$^*$ & Guia em 4 tópicos (método, escala, revisão, dilema). & \texttt{ACTION\_OPEN\_\allowbreak HELP\_L3} ($r_{\text{sup},L3}$) \\[2pt]
-4. Status / Naveg.\ ($L_1,L_4$) & ``Onde deixei pendência/empate?'' & \texttt{u:AbrirResumo} / \texttt{InspecionarHex} & Badges \texttt{DOUBT|\allowbreak INCOMPLETE|\allowbreak TIE} e salto direto. & \texttt{NAV\_SUMMARY\_\allowbreak DRAWER\_OPEN} ($A_{\text{nav}}$) \\
+1. Semiótica ($L_2$) & ``O que faz esse termo técnico?'' & \texttt{u:PedirAjuda\allowbreak(TOOLTIP,i)} & Tradução cotidiana $\le 20$ pal.; atenua $E_t$ por $(1{-}\gamma_{\text{sup}})$. & \texttt{SUPPORT\_\allowbreak TOOLTIP\_OPEN} ($U_{\text{sup}}, r_{\text{sup}}$) \\[1pt]
+2. Informacional ($L_2$) & ``Qual a condição final omitida?'' & \texttt{u:PedirAjuda\allowbreak(EXPANDIR,i)} & Restaura palavras após $k_{\text{trunc}}$ (cláusula \texttt{[C]/[E]}). & \texttt{ACTION\_\allowbreak EXPAND\_READ} ($U_{\text{exp}}$) \\[1pt]
+3. Procedimental ($L_3$) & ``Como revisar dúvidas ou desempate?'' & \texttt{u:AbrirAjudaGeral} (\texttt{HelpModalL3})$^*$ & Guia em 4 tópicos (método, escala, revisão, dilema). & \texttt{ACTION\_OPEN\_\allowbreak HELP\_L3} ($r_{\text{sup},L3}$) \\[1pt]
+4. Status / Naveg.\ ($L_1, M_4$) & ``Onde deixei pendência/empate?'' & \texttt{u:AbrirResumo} / \texttt{InspecionarHex} & Badges \texttt{DOUBT|\allowbreak INCOMPLETE|\allowbreak TIE} e salto direto. & \texttt{NAV\_SUMMARY\_\allowbreak DRAWER\_OPEN} ($A_{\text{nav}}$) \\
 \bottomrule
 \end{tabularx}
 \vspace{1pt}
-{\raggedright\tiny $^*$Modal $L_3$ especificado no Design v3 para integração no header React junto às camadas $L_1$ e $L_2$ já operacionais em \texttt{repo\_ihc}. \par}
+\parbox{\textwidth}{\raggedright\tiny $^*$As três camadas $L_1$, $L_2$ e $L_3$ (\texttt{HelpModalL3.jsx} / \texttt{BTN\_GLOBAL\_HELP} em \texttt{SCENE\_HELP\_L3}) estão integradas no repositório \texttt{IHC\_Trabalho}~\cite{repoihc}, expondo conteúdo em $o_{t+1}$ exclusivamente após fala \texttt{u:} explícita.}
 \end{table*}
 
 \end{document}

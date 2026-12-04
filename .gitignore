@@ -10,3 +10,5 @@ docs/*.pdf
 docs/*.pptx
 docs/*.py
 docs/*.md
+!docs/DesignUXAgent_IHC_Grupo_Mesquita_Oliveira_Costa.pdf
+!docs/ProjetoInteracao_ISI_UXAgent_Mesquita_Oliveira_Costa.pdf
