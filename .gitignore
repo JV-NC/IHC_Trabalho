@@ -4,3 +4,4 @@ dist-ssr
 pilot_e3_output/
 *.local
 .DS_Store
+docs
