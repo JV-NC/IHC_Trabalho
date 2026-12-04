@@ -1,0 +1,856 @@
+{
+  "gerado_em": "2026-12-02T22:41:38-03:00",
+  "diretorio": "slides_assets",
+  "total_imagens": 10,
+  "falhas": [],
+  "imagens": [
+    {
+      "arquivo": "01_s1_onboarding_60q.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 1024,
+      "altura_px": 640,
+      "megapixels": 0.655,
+      "aspect_ratio": 1.6,
+      "proporcao": "16:10",
+      "orientacao": "Paisagem",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 147800,
+      "tamanho_legivel": "144.3 KB",
+      "modificado_em": "2026-12-02T20:54:26-03:00",
+      "sha256_curto": "b80173bed183",
+      "brilho_medio_0_255": 191.0,
+      "brilho_percent": 74.9,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 88.4,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 20.3,
+      "cor_borda_hex": "#AAB2BA",
+      "borda_tom": "Média-clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F8FAFC",
+      "paleta": [
+        {
+          "hex": "#F8FAFC",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "percent": 48.4
+        },
+        {
+          "hex": "#312D79",
+          "rgb": [
+            49,
+            45,
+            121
+          ],
+          "percent": 28.7
+        },
+        {
+          "hex": "#FDFEFE",
+          "rgb": [
+            253,
+            254,
+            254
+          ],
+          "percent": 11.4
+        },
+        {
+          "hex": "#C9CBE2",
+          "rgb": [
+            201,
+            203,
+            226
+          ],
+          "percent": 6.0
+        },
+        {
+          "hex": "#EEFCF6",
+          "rgb": [
+            238,
+            252,
+            246
+          ],
+          "percent": 5.4
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Slide Widescreen / Destaque principal"
+    },
+    {
+      "arquivo": "02_s2_baralho_riasec_ajuda.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 914,
+      "altura_px": 1024,
+      "megapixels": 0.936,
+      "aspect_ratio": 0.8926,
+      "proporcao": "0.89:1",
+      "orientacao": "Retrato",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 192710,
+      "tamanho_legivel": "188.2 KB",
+      "modificado_em": "2026-12-02T20:54:42-03:00",
+      "sha256_curto": "305dbc60fd22",
+      "brilho_medio_0_255": 228.6,
+      "brilho_percent": 89.7,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 60.2,
+      "classificacao_contraste": "Moderado",
+      "saturacao_media_percent": 7.9,
+      "cor_borda_hex": "#BAC1C7",
+      "borda_tom": "Clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F8FAFC",
+      "paleta": [
+        {
+          "hex": "#F8FAFC",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "percent": 31.1
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 24.3
+        },
+        {
+          "hex": "#F0F3F7",
+          "rgb": [
+            240,
+            243,
+            247
+          ],
+          "percent": 18.4
+        },
+        {
+          "hex": "#FBFCFD",
+          "rgb": [
+            251,
+            252,
+            253
+          ],
+          "percent": 16.1
+        },
+        {
+          "hex": "#728291",
+          "rgb": [
+            114,
+            130,
+            145
+          ],
+          "percent": 10.2
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Imagem vertical / Coluna lateral"
+    },
+    {
+      "arquivo": "03_s4_radar_codigo_holland_ias.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 914,
+      "altura_px": 1024,
+      "megapixels": 0.936,
+      "aspect_ratio": 0.8926,
+      "proporcao": "0.89:1",
+      "orientacao": "Retrato",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 222836,
+      "tamanho_legivel": "217.6 KB",
+      "modificado_em": "2026-12-02T20:55:54-03:00",
+      "sha256_curto": "4dbbfd93fc56",
+      "brilho_medio_0_255": 186.2,
+      "brilho_percent": 73.0,
+      "classificacao_brilho": "Média-clara",
+      "contraste_std": 91.9,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 21.5,
+      "cor_borda_hex": "#B3B7C1",
+      "borda_tom": "Média-clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F5FAFA",
+      "paleta": [
+        {
+          "hex": "#F5FAFA",
+          "rgb": [
+            245,
+            250,
+            250
+          ],
+          "percent": 29.9
+        },
+        {
+          "hex": "#292766",
+          "rgb": [
+            41,
+            39,
+            102
+          ],
+          "percent": 29.1
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 21.3
+        },
+        {
+          "hex": "#FCFCFE",
+          "rgb": [
+            252,
+            252,
+            254
+          ],
+          "percent": 11.8
+        },
+        {
+          "hex": "#B5BBD4",
+          "rgb": [
+            181,
+            187,
+            212
+          ],
+          "percent": 7.9
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Imagem vertical / Coluna lateral"
+    },
+    {
+      "arquivo": "04_s4_relatorio_interpretacao_carreiras.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 914,
+      "altura_px": 1024,
+      "megapixels": 0.936,
+      "aspect_ratio": 0.8926,
+      "proporcao": "0.89:1",
+      "orientacao": "Retrato",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 321554,
+      "tamanho_legivel": "314.0 KB",
+      "modificado_em": "2026-12-02T20:56:09-03:00",
+      "sha256_curto": "ad2068cffb52",
+      "brilho_medio_0_255": 214.7,
+      "brilho_percent": 84.2,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 74.7,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 10.2,
+      "cor_borda_hex": "#B3B6C0",
+      "borda_tom": "Média-clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F7FAFB",
+      "paleta": [
+        {
+          "hex": "#F7FAFB",
+          "rgb": [
+            247,
+            250,
+            251
+          ],
+          "percent": 27.4
+        },
+        {
+          "hex": "#EFF0F4",
+          "rgb": [
+            239,
+            240,
+            244
+          ],
+          "percent": 24.5
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 18.3
+        },
+        {
+          "hex": "#FAFCFD",
+          "rgb": [
+            250,
+            252,
+            253
+          ],
+          "percent": 15.5
+        },
+        {
+          "hex": "#676D7D",
+          "rgb": [
+            103,
+            109,
+            125
+          ],
+          "percent": 14.3
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Imagem vertical / Coluna lateral"
+    },
+    {
+      "arquivo": "05_s3_dilema_carreira_monitor.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 1024,
+      "altura_px": 591,
+      "megapixels": 0.605,
+      "aspect_ratio": 1.7327,
+      "proporcao": "16:9",
+      "orientacao": "Paisagem",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 194170,
+      "tamanho_legivel": "189.6 KB",
+      "modificado_em": "2026-12-02T20:57:08-03:00",
+      "sha256_curto": "dd151f96a766",
+      "brilho_medio_0_255": 216.6,
+      "brilho_percent": 84.9,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 74.0,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 10.0,
+      "cor_borda_hex": "#A9AEBA",
+      "borda_tom": "Média-clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F8FAFC",
+      "paleta": [
+        {
+          "hex": "#F8FAFC",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "percent": 29.9
+        },
+        {
+          "hex": "#F3F4F8",
+          "rgb": [
+            243,
+            244,
+            248
+          ],
+          "percent": 25.5
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 17.4
+        },
+        {
+          "hex": "#6E7388",
+          "rgb": [
+            110,
+            115,
+            136
+          ],
+          "percent": 15.8
+        },
+        {
+          "hex": "#FDFDFD",
+          "rgb": [
+            253,
+            253,
+            253
+          ],
+          "percent": 11.5
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Slide Widescreen / Destaque principal"
+    },
+    {
+      "arquivo": "06_uxagent_m1_fronteira_ot.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 1024,
+      "altura_px": 549,
+      "megapixels": 0.562,
+      "aspect_ratio": 1.8652,
+      "proporcao": "16:9",
+      "orientacao": "Paisagem",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 151132,
+      "tamanho_legivel": "147.6 KB",
+      "modificado_em": "2026-12-02T20:58:21-03:00",
+      "sha256_curto": "ddb5d02bb6dc",
+      "brilho_medio_0_255": 206.1,
+      "brilho_percent": 80.8,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 85.2,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 14.6,
+      "cor_borda_hex": "#AAAFB9",
+      "borda_tom": "Média-clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F8FAFC",
+      "paleta": [
+        {
+          "hex": "#F8FAFC",
+          "rgb": [
+            248,
+            250,
+            252
+          ],
+          "percent": 36.2
+        },
+        {
+          "hex": "#38354A",
+          "rgb": [
+            56,
+            53,
+            74
+          ],
+          "percent": 19.2
+        },
+        {
+          "hex": "#FEFFFF",
+          "rgb": [
+            254,
+            255,
+            255
+          ],
+          "percent": 17.5
+        },
+        {
+          "hex": "#EAEAF0",
+          "rgb": [
+            234,
+            234,
+            240
+          ],
+          "percent": 14.8
+        },
+        {
+          "hex": "#FBFCFD",
+          "rgb": [
+            251,
+            252,
+            253
+          ],
+          "percent": 12.3
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Slide Widescreen / Destaque principal"
+    },
+    {
+      "arquivo": "07_gaveta_resumo_empate_m4.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 914,
+      "altura_px": 1024,
+      "megapixels": 0.936,
+      "aspect_ratio": 0.8926,
+      "proporcao": "0.89:1",
+      "orientacao": "Retrato",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 228102,
+      "tamanho_legivel": "222.8 KB",
+      "modificado_em": "2026-12-02T20:59:13-03:00",
+      "sha256_curto": "e629bac62b23",
+      "brilho_medio_0_255": 169.3,
+      "brilho_percent": 66.4,
+      "classificacao_brilho": "Média-clara",
+      "contraste_std": 76.8,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 15.7,
+      "cor_borda_hex": "#A5A9B3",
+      "borda_tom": "Média-clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#9A9CA2",
+      "paleta": [
+        {
+          "hex": "#9A9CA2",
+          "rgb": [
+            154,
+            156,
+            162
+          ],
+          "percent": 42.7
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 22.0
+        },
+        {
+          "hex": "#373966",
+          "rgb": [
+            55,
+            57,
+            102
+          ],
+          "percent": 19.6
+        },
+        {
+          "hex": "#FCFCFD",
+          "rgb": [
+            252,
+            252,
+            253
+          ],
+          "percent": 14.1
+        },
+        {
+          "hex": "#B9BBC3",
+          "rgb": [
+            185,
+            187,
+            195
+          ],
+          "percent": 1.6
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Imagem vertical / Coluna lateral"
+    },
+    {
+      "arquivo": "08_painel_auditoria_klm_mac_jsonl.png",
+      "formato": "PNG",
+      "extensao": ".png",
+      "largura_px": 1024,
+      "altura_px": 640,
+      "megapixels": 0.655,
+      "aspect_ratio": 1.6,
+      "proporcao": "16:10",
+      "orientacao": "Paisagem",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 184145,
+      "tamanho_legivel": "179.8 KB",
+      "modificado_em": "2026-12-02T20:59:24-03:00",
+      "sha256_curto": "9782a54c0c7e",
+      "brilho_medio_0_255": 145.5,
+      "brilho_percent": 57.1,
+      "classificacao_brilho": "Média-clara",
+      "contraste_std": 101.3,
+      "classificacao_contraste": "Alto",
+      "saturacao_media_percent": 25.9,
+      "cor_borda_hex": "#3F4453",
+      "borda_tom": "Média-escura",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#0C1227",
+      "paleta": [
+        {
+          "hex": "#0C1227",
+          "rgb": [
+            12,
+            18,
+            39
+          ],
+          "percent": 28.3
+        },
+        {
+          "hex": "#FBFCFD",
+          "rgb": [
+            251,
+            252,
+            253
+          ],
+          "percent": 25.6
+        },
+        {
+          "hex": "#545765",
+          "rgb": [
+            84,
+            87,
+            101
+          ],
+          "percent": 23.6
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 12.9
+        },
+        {
+          "hex": "#D8DDE1",
+          "rgb": [
+            216,
+            221,
+            225
+          ],
+          "percent": 9.6
+        }
+      ],
+      "metadados_embutidos": {},
+      "uso_sugerido": "Slide Widescreen / Destaque principal"
+    },
+    {
+      "arquivo": "diagrama_MoLIC.jpg",
+      "formato": "JPEG",
+      "extensao": ".jpg",
+      "largura_px": 1403,
+      "altura_px": 620,
+      "megapixels": 0.87,
+      "aspect_ratio": 2.2629,
+      "proporcao": "21:9",
+      "orientacao": "Paisagem",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "96x96",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 181416,
+      "tamanho_legivel": "177.2 KB",
+      "modificado_em": "2026-12-02T22:21:18-03:00",
+      "sha256_curto": "8859369d90e5",
+      "brilho_medio_0_255": 238.8,
+      "brilho_percent": 93.6,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 39.6,
+      "classificacao_contraste": "Moderado",
+      "saturacao_media_percent": 1.3,
+      "cor_borda_hex": "#FBFBFC",
+      "borda_tom": "Clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#FFFFFF",
+      "paleta": [
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 52.0
+        },
+        {
+          "hex": "#F3F2F4",
+          "rgb": [
+            243,
+            242,
+            244
+          ],
+          "percent": 23.6
+        },
+        {
+          "hex": "#C6C6C8",
+          "rgb": [
+            198,
+            198,
+            200
+          ],
+          "percent": 17.6
+        },
+        {
+          "hex": "#FEFFFE",
+          "rgb": [
+            254,
+            255,
+            254
+          ],
+          "percent": 5.8
+        },
+        {
+          "hex": "#FFFFFE",
+          "rgb": [
+            255,
+            255,
+            254
+          ],
+          "percent": 1.0
+        }
+      ],
+      "metadados_embutidos": {
+        "jfif": "257",
+        "DPI": "96x96",
+        "jfif_unit": "1"
+      },
+      "uso_sugerido": "Ilustração / Figura de apoio"
+    },
+    {
+      "arquivo": "mapa_objetivos.jpg",
+      "formato": "JPEG",
+      "extensao": ".jpg",
+      "largura_px": 1578,
+      "altura_px": 893,
+      "megapixels": 1.409,
+      "aspect_ratio": 1.7671,
+      "proporcao": "16:9",
+      "orientacao": "Paisagem",
+      "modo_cor": "RGB",
+      "canais": 3,
+      "tem_alfa": false,
+      "dpi": "96x96",
+      "animada": false,
+      "n_frames": 1,
+      "duracao_s": 0.0,
+      "fps_medio": 0.0,
+      "loop": "",
+      "tamanho_bytes": 312771,
+      "tamanho_legivel": "305.4 KB",
+      "modificado_em": "2026-12-02T22:16:12-03:00",
+      "sha256_curto": "cc5a557adfe9",
+      "brilho_medio_0_255": 226.8,
+      "brilho_percent": 88.9,
+      "classificacao_brilho": "Clara",
+      "contraste_std": 47.4,
+      "classificacao_contraste": "Moderado",
+      "saturacao_media_percent": 5.3,
+      "cor_borda_hex": "#FFFFFF",
+      "borda_tom": "Clara",
+      "transparencia_percent": 0.0,
+      "totalmente_transparente_percent": 0.0,
+      "cor_dominante_hex": "#F3F2F9",
+      "paleta": [
+        {
+          "hex": "#F3F2F9",
+          "rgb": [
+            243,
+            242,
+            249
+          ],
+          "percent": 26.3
+        },
+        {
+          "hex": "#E3E4EB",
+          "rgb": [
+            227,
+            228,
+            235
+          ],
+          "percent": 26.2
+        },
+        {
+          "hex": "#FFFFFF",
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "percent": 24.3
+        },
+        {
+          "hex": "#B3B3BE",
+          "rgb": [
+            179,
+            179,
+            190
+          ],
+          "percent": 19.8
+        },
+        {
+          "hex": "#FDFDFE",
+          "rgb": [
+            253,
+            253,
+            254
+          ],
+          "percent": 3.5
+        }
+      ],
+      "metadados_embutidos": {
+        "jfif": "257",
+        "DPI": "96x96",
+        "jfif_unit": "1"
+      },
+      "uso_sugerido": "Slide Widescreen / Destaque principal"
+    }
+  ]
+}

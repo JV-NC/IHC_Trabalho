@@ -4,4 +4,9 @@ dist-ssr
 pilot_e3_output/
 *.local
 .DS_Store
-docs
+docs/slides_assets/*.png
+docs/slides_assets/*.jpg
+docs/*.pdf
+docs/*.pptx
+docs/*.py
+docs/*.md
