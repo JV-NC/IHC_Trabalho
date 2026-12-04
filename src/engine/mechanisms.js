@@ -220,15 +220,42 @@ export function getActiveCDom(state) {
 }
 
 /**
- * Simulated Behavioral Time (KLM + Hesitation) in ms:
- * t_{sim,t} = t_{KLM}(u_t) + 1000 * tau_{hes,r} * ((1 - E_t) + I[jargao_ativo(i_t)])
- * Operators: click/select = 2500ms, same-location click = 1300ms, local response = 100ms
+ * Simulated Behavioral Time (Unified KLM + Hesitation) in ms:
+ * t_{sim,t} = t_{KLM,v2}(u_t) + 1000 * tau_{hes,r} * ((1 - E_t) + I[jargao_ativo(i_t)])
+ * Operators (Card et al., 1980; MacKenzie, 2013):
+ *   H = 400ms (step 0), C_new = M(1350)+P(1100)+BB(200)+R(100) = 2750ms,
+ *   C_same = M(1350)+BB(200)+R(100) = 1650ms, L(W) = (W / 4.5) * 1000 ms
  */
 export function computeSimulatedStepTimeMs(utterance, prevTarget, state, itemDef, itemStateBefore) {
+  const homingMs = state.stepCount === 0 ? 400 : 0;
   const sameLocation = Boolean(
     utterance.target && prevTarget && utterance.target === prevTarget
   );
-  const baseKlmMs = (sameLocation ? 1300 : 2500) + 100;
+  const cmdMs = sameLocation ? 1650 : 2750;
+
+  let newWordsRead = 0;
+  if (itemDef) {
+    const uId = utterance.u_id;
+    const val = String(utterance.value || '').toUpperCase();
+    if (uId === 'u:PedirAjuda' && val === 'TOOLTIP') {
+      newWordsRead = countWords(itemDef.tooltip || '');
+    } else if (uId === 'u:PedirAjuda' && val === 'EXPANDIR') {
+      const total = countWords(itemDef.text || '');
+      const processed = itemStateBefore?.words_processed || 0;
+      newWordsRead = Math.max(0, total - processed);
+    } else if (!itemStateBefore || (itemStateBefore.words_processed || 0) === 0) {
+      const isTrunc = checkM1Truncation(
+        itemStateBefore || {},
+        itemDef,
+        state.E_t,
+        state.theta,
+        state.mechanisms
+      );
+      const total = countWords(itemDef.text || '');
+      newWordsRead = isTrunc ? Math.min(total, state.theta.k_trunc) : total;
+    }
+  }
+  const readMs = Math.round((newWordsRead / 4.5) * 1000);
 
   let jargonActiveIndicator = 0;
   if (itemDef && itemStateBefore) {
@@ -242,11 +269,13 @@ export function computeSimulatedStepTimeMs(utterance, prevTarget, state, itemDef
 
   const hesitationSec =
     state.theta.tau_hes * ((1 - state.E_t) + jargonActiveIndicator);
-  const totalMs = Math.round(baseKlmMs + hesitationSec * 1000);
+  const t_klm_ms = homingMs + cmdMs + readMs;
+  const t_hes_ms = Math.round(hesitationSec * 1000);
+  const totalMs = Math.round(t_klm_ms + t_hes_ms);
 
   return {
-    t_klm_ms: baseKlmMs,
-    t_hes_ms: Math.round(hesitationSec * 1000),
+    t_klm_ms,
+    t_hes_ms,
     t_sim_ms: totalMs,
   };
 }

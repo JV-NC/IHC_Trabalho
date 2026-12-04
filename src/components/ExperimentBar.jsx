@@ -14,6 +14,7 @@ import {
   Gauge,
   PanelRightClose,
   PanelRightOpen,
+  HelpCircle,
 } from 'lucide-react';
 import { TASKS_DATA } from '../data/tasksData.js';
 import { EXPERIMENTAL_CONDITIONS } from '../data/personaConfig.js';
@@ -39,6 +40,7 @@ export default function ExperimentBar({
   onStepAgent,
   onToggleAutoRun,
   onResetSession,
+  onOpenHelpL3,
   onOpenAudit,
   onDownloadJsonl,
   totalLoggedEvents,
@@ -134,6 +136,21 @@ export default function ExperimentBar({
                 </span>
               </div>
             )}
+
+            <button
+              type="button"
+              disabled={isTerminated}
+              onClick={onOpenHelpL3}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
+                isTerminated
+                  ? 'bg-slate-800 border-slate-700 text-slate-500 cursor-not-allowed'
+                  : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-sky-300'
+              }`}
+              title="Abrir guia de ajuda procedimental (Camada L3 / u:AbrirAjudaGeral)"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+              Ajuda (L3)
+            </button>
 
             <button
               type="button"

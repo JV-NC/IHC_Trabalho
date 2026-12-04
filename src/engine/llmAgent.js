@@ -298,6 +298,25 @@ export function decideWithMockAgent(observation, agentMemory = {}) {
   const content = observation.screen_content || {};
   const avail = observation.available_utterances || [];
 
+  // 0. General Help Modal open (SCENE_HELP_L3)
+  if (scene === 'SCENE_HELP_L3') {
+    const closeHelp = avail.find((u) => u.u_id === 'u:FecharAjudaGeral') || {
+      u_id: 'u:FecharAjudaGeral',
+      target: 'MODAL_HELP_L3',
+      value: null,
+    };
+    return {
+      utterance: {
+        u_id: closeHelp.u_id,
+        target: closeHelp.target ?? 'MODAL_HELP_L3',
+        value: null,
+      },
+      nextMemory: serializeMemory(memory),
+      provider: 'MockAgent (Offline Determinístico)',
+      apiLatencyMs: 0,
+    };
+  }
+
   // 1. Drawer open (SCENE_S3_DRAWER)
   if (scene === 'SCENE_S3_DRAWER') {
     const stepsOverview = content.steps_overview || [];
@@ -774,7 +793,8 @@ export async function requestAgentDecision({
 
   const trimmedKey = (apiKey || '').trim();
   if (!trimmedKey) {
-    return decideWithMockAgent(observation, agentMemory);
+    const mockRes = decideWithMockAgent(observation, agentMemory);
+    return { ...mockRes, apiLatencyMs: 0 };
   }
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
@@ -782,6 +802,7 @@ export async function requestAgentDecision({
   )}`;
 
   let lastErrorReason = null;
+  const tStart = Date.now();
 
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
@@ -828,6 +849,7 @@ export async function requestAgentDecision({
           utterance: check.utterance,
           nextMemory: agentMemory,
           provider: 'Gemini 2.5 Flash (API)',
+          apiLatencyMs: Date.now() - tStart,
         };
       }
 
@@ -842,6 +864,7 @@ export async function requestAgentDecision({
     return {
       ...fallback,
       provider: `MockAgent (Fallback após erro API: ${lastErrorReason})`,
+      apiLatencyMs: Date.now() - tStart,
     };
   }
 

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "smoke": "node scripts/smokeTest.mjs"
+    "smoke": "node scripts/smokeTest.mjs",
+    "pilot:e3": "node scripts/runPilotE3.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",

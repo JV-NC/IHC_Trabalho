@@ -14,7 +14,11 @@ import {
   checkM1Truncation,
   checkM3JargonMask,
 } from './mechanisms.js';
-import { evaluateExternalSuccess, detectMacRupturesForTransition } from './verifierAndMac.js';
+import {
+  createInitialMacCounts,
+  evaluateExternalSuccess,
+  detectMacRupturesForTransition,
+} from './verifierAndMac.js';
 
 export function getEffectiveTotalSteps(state) {
   return state.activeTotalSteps || state.taskSpec.totalSteps || 1;
@@ -179,6 +183,7 @@ export function createInitialSessionState({
     currentStep: taskSpec.initialStep || 1,
     activeTotalSteps: taskSpec.totalSteps || 1,
     drawerOpen: false,
+    helpModalOpen: false,
     E_t: taskSpec.E0,
     flags: { ...taskSpec.initialFlags },
     cardStates,
@@ -199,14 +204,7 @@ export function createInitialSessionState({
     abandoned: false,
     terminationReason: null,
     history: [],
-    macCounts: {
-      'O que é isso?': 0,
-      'Epa!': 0,
-      'Para mim está bom.': 0,
-      'Por que não funciona?': 0,
-      'Vai de outro jeito.': 0,
-      'Desisto.': 0,
-    },
+    macCounts: createInitialMacCounts(),
   };
 
   // Apply initial reading load on initial visible scene items ONLY if entering fresh S2/S3?
@@ -220,6 +218,18 @@ export function createInitialSessionState({
  */
 export function getValidUtterances(state) {
   if (state.terminated) return [];
+
+  // Ubiquitous General Help Modal (Layer L3)
+  if (state.helpModalOpen) {
+    return [
+      {
+        u_id: 'u:FecharAjudaGeral',
+        target: 'MODAL_HELP_L3',
+        value: null,
+        description: 'Fechar o guia de ajuda geral (Camada L3)',
+      },
+    ];
+  }
 
   // Ubiquitous Summary Drawer overlay (SCENE_S3_DRAWER)
   if (state.drawerOpen) {
@@ -280,6 +290,12 @@ export function getValidUtterances(state) {
         description: 'Iniciar a avaliação vocacional',
       });
     }
+    utterances.push({
+      u_id: 'u:AbrirAjudaGeral',
+      target: 'BTN_GLOBAL_HELP',
+      value: null,
+      description: 'Abrir guia de ajuda geral (Camada L3: método, escala, revisão e dilema)',
+    });
     return utterances;
   }
 
@@ -373,6 +389,12 @@ export function getValidUtterances(state) {
         description: 'Abrir Gaveta Lateral de Resumo das etapas',
       },
       {
+        u_id: 'u:AbrirAjudaGeral',
+        target: 'BTN_GLOBAL_HELP',
+        value: null,
+        description: 'Abrir guia de ajuda geral (Camada L3: método, escala, revisão e dilema)',
+      },
+      {
         u_id: 'u:AbandonarTarefa',
         target: null,
         value: null,
@@ -450,6 +472,12 @@ export function getValidUtterances(state) {
         description: 'Confirmar e submeter as 3 escolhas do Dilema de Carreira',
       },
       {
+        u_id: 'u:AbrirAjudaGeral',
+        target: 'BTN_GLOBAL_HELP',
+        value: null,
+        description: 'Abrir guia de ajuda geral (Camada L3: método, escala, revisão e dilema)',
+      },
+      {
         u_id: 'u:AbandonarTarefa',
         target: null,
         value: null,
@@ -499,6 +527,13 @@ export function getValidUtterances(state) {
     }
 
     utterances.push({
+      u_id: 'u:AbrirAjudaGeral',
+      target: 'BTN_GLOBAL_HELP',
+      value: null,
+      description: 'Abrir guia de ajuda geral (Camada L3: método, escala, revisão e dilema)',
+    });
+
+    utterances.push({
       u_id: 'u:AbandonarTarefa',
       target: null,
       value: null,
@@ -529,7 +564,7 @@ function findItemDefAndState(state, targetId) {
 /**
  * Execute a single MoLIC transition given a raw user/agent utterance
  */
-export function stepMolicMachine(prevState, rawUtterance, rng) {
+export function stepMolicMachine(prevState, rawUtterance, rng, meta = {}) {
   if (prevState.terminated) {
     return { nextState: prevState, logEntry: null };
   }
@@ -551,7 +586,11 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
   };
 
   const E_before = state.E_t;
-  const sceneBefore = state.drawerOpen ? 'SCENE_S3_DRAWER' : state.scene;
+  const sceneBefore = state.helpModalOpen
+    ? 'SCENE_HELP_L3'
+    : state.drawerOpen
+    ? 'SCENE_S3_DRAWER'
+    : state.scene;
   const stepBefore = state.currentStep;
 
   // Apply M2 Slip/Lapse perturbation if applicable
@@ -667,6 +706,20 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
         st.tooltip_open = false;
         designerResponse = `d:TooltipFechado(${u.target})`;
       }
+      break;
+    }
+
+    case 'u:AbrirAjudaGeral': {
+      isSupAction = true;
+      state.helpModalOpen = true;
+      designerResponse = 'd:AjudaGeralAberta(L3)';
+      break;
+    }
+
+    case 'u:FecharAjudaGeral': {
+      isSupAction = true;
+      state.helpModalOpen = false;
+      designerResponse = 'd:AjudaGeralFechada(L3)';
       break;
     }
 
@@ -898,15 +951,13 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
     hitMaxActions = true;
   }
 
-  // Deterministic MAC rupture detection
+  // Compute external success BEFORE MAC evaluation so "Pra mim esta bom." sees true final outcome
+  state.verification = evaluateExternalSuccess(state);
+
+  // Deterministic observable MAC rupture detection (10 tags)
   const macTriggered = detectMacRupturesForTransition({
     stateAfter: state,
     utterance: u,
-    intendedUtterance: rawUtterance,
-    m2Injected: m2Result.m2Injected,
-    itemDef,
-    wasTruncatedBefore,
-    wasJargonMaskedBefore,
     blockedByBarrier,
     hitMaxActions,
   });
@@ -914,8 +965,6 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
   for (const r of macTriggered) {
     state.macCounts[r.category] = (state.macCounts[r.category] || 0) + 1;
   }
-
-  state.verification = evaluateExternalSuccess(state);
 
   const logEntry = {
     timestamp: new Date().toISOString(),
@@ -926,7 +975,11 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
     seed: state.seed,
     step_index: state.stepCount,
     scene_before: sceneBefore,
-    scene_after: state.drawerOpen ? 'SCENE_S3_DRAWER' : state.scene,
+    scene_after: state.helpModalOpen
+      ? 'SCENE_HELP_L3'
+      : state.drawerOpen
+      ? 'SCENE_S3_DRAWER'
+      : state.scene,
     step_before: stepBefore,
     step_after: state.currentStep,
     E_before: E_before,
@@ -943,6 +996,7 @@ export function stepMolicMachine(prevState, rawUtterance, rng) {
     t_hes_ms: timing.t_hes_ms,
     t_sim_ms: timing.t_sim_ms,
     t_sim_cumulative_ms: state.simTimeTotalMs,
+    api_latency_ms: Number(meta.apiLatencyMs || 0),
     mac_ruptures: macTriggered.map((m) => m.category),
     mac_error_tags: macTriggered.map((m) => m.errorTag).filter(Boolean),
     terminated: state.terminated,

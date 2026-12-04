@@ -15,6 +15,7 @@ import ScreenS2CardDeck from './components/ScreenS2CardDeck.jsx';
 import ScreenS3Dilemma from './components/ScreenS3Dilemma.jsx';
 import ScreenS4HexResults from './components/ScreenS4HexResults.jsx';
 import SummaryDrawer from './components/SummaryDrawer.jsx';
+import HelpModalL3 from './components/HelpModalL3.jsx';
 import AuditDashboard from './components/AuditDashboard.jsx';
 
 import {
@@ -122,14 +123,15 @@ export default function App() {
     resetWithConfig({ taskId, conditionId, origin, seed: nextSeed });
   };
 
-  const dispatchUtterance = useCallback((utterance) => {
+  const dispatchUtterance = useCallback((utterance, meta = {}) => {
     const current = stateRef.current;
     if (current.terminated) return current;
 
     const { nextState, logEntry } = stepMolicMachine(
       current,
       utterance,
-      rngRef.current
+      rngRef.current,
+      meta
     );
 
     stateRef.current = nextState;
@@ -175,7 +177,9 @@ export default function App() {
 
       agentMemoryRef.current = decision.nextMemory || {};
       setLastProvider(decision.provider);
-      dispatchUtterance(decision.utterance);
+      dispatchUtterance(decision.utterance, {
+        apiLatencyMs: decision.apiLatencyMs || 0,
+      });
     } catch (err) {
       setAgentError(err.message || 'Erro ao executar passo do agente');
       setIsAutoRunning(false);
@@ -235,6 +239,13 @@ export default function App() {
         onToggleAutoRun={() => setIsAutoRunning((v) => !v)}
         onResetSession={() =>
           resetWithConfig({ taskId, conditionId, origin, seed })
+        }
+        onOpenHelpL3={() =>
+          dispatchUtterance({
+            u_id: 'u:AbrirAjudaGeral',
+            target: 'BTN_GLOBAL_HELP',
+            value: null,
+          })
         }
         onOpenAudit={() => setIsAuditOpen(true)}
         onDownloadJsonl={() =>
@@ -520,8 +531,9 @@ export default function App() {
         )}
       </div>
 
-      {/* Ubiquitous Summary Drawer (M4) */}
+      {/* Ubiquitous Summary Drawer (M4) & Layer L3 Help Modal */}
       <SummaryDrawer state={sessionState} onDispatch={dispatchUtterance} />
+      <HelpModalL3 state={sessionState} onDispatch={dispatchUtterance} />
 
       {/* Audit & Metrics Modal */}
       <AuditDashboard

@@ -52,6 +52,29 @@ export function assertInformationBoundary(obj, path = 'o_t') {
   return true;
 }
 
+export const L3_HELP_TOPICS = [
+  {
+    id: 'L3_MODELO',
+    title: '1. Como funciona o perfil vocacional RIASEC?',
+    body: 'As cartas avaliam 6 dimensoes de interesse (Realista, Investigativo, Artistico, Social, Empreendedor e Convencional) em etapas curtas, sem rotulos ocultos.',
+  },
+  {
+    id: 'L3_ESCALA_SUPORTE',
+    title: '2. Escala Likert (1..5), Glossario (?) e Ler mais',
+    body: 'Use 1 (Detesto) a 5 (Adoro). Se houver termo tecnico destacado, clique em "?" (TOOLTIP) para traducao cotidiana; se o enunciado estiver resumido, clique em "Ler mais" (EXPANDIR).',
+  },
+  {
+    id: 'L3_DUVIDA_GAVETA',
+    title: '3. Marcacao de Duvida e Gaveta Lateral Resumo',
+    body: 'Marque "Duvida" em qualquer cartao incerto para seguir em frente e utilize o botao "Resumo" (SummaryDrawer) para saltar diretamente a etapas com pendencias.',
+  },
+  {
+    id: 'L3_DILEMA_EMPATE',
+    title: '4. Dilema 7->3 e Desempate no Grafico Hexagonal',
+    body: 'No Dilema, aloque exatamente 3 trilhas prioritarias (Slots 1 a 3). No Radar final, caso haja empate tecnico, inspecione os polos em conflito e revise os cartoes pela Gaveta antes de finalizar.',
+  },
+];
+
 /**
  * Translate internal state s_t into sanitized observation o_t for LLM / UI parity
  */
@@ -60,15 +83,27 @@ export function buildObservation(state) {
   const stepSummary = getStepSummaryList(state);
 
   const observation = {
-    scene: state.drawerOpen ? 'SCENE_S3_DRAWER' : state.scene,
+    scene: state.helpModalOpen
+      ? 'SCENE_HELP_L3'
+      : state.drawerOpen
+      ? 'SCENE_S3_DRAWER'
+      : state.scene,
     underlying_scene: state.scene,
     system_feedback: state.lastDesignerUtterance,
     drawer_open: state.drawerOpen,
+    help_modal_open: Boolean(state.helpModalOpen),
     screen_content: {},
     available_utterances: validUtterances,
   };
 
-  if (state.drawerOpen) {
+  if (state.helpModalOpen) {
+    observation.screen_content = {
+      component_id: 'MODAL_HELP_L3',
+      title: 'Ajuda Geral e Guia de Interacao (Camada L3)',
+      topics: L3_HELP_TOPICS,
+      hint: 'Consulte o topico necessario e acione u:FecharAjudaGeral para retornar a tarefa exatamente de onde parou.',
+    };
+  } else if (state.drawerOpen) {
     observation.screen_content = {
       component_id: 'DRAWER_SUMMARY',
       title: 'Resumo de Progresso e Alertas das Etapas',
